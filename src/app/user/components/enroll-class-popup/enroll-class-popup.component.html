@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>
+    <mat-icon fontSet="material-icons-outlined">check_circle</mat-icon>
+    {{"ENROLL_CONFORMATION_POPUP.TITLE"|translate}}
+</h2>
+<mat-dialog-content>
+    <div class="textWrap">
+        {{"ENROLL_CONFORMATION_POPUP.Descriptive_Text" | translate}}
+    </div>
+    <div class="actionWrap">
+        <button mat-raised-button color="primary" class="enrollNowBtn" tabindex="-1"
+            (click)="onBoarding()">{{"ENROLL_CONFORMATION_POPUP.ENROLL_BUTTON"|translate}}</button>
+        <button *ngIf="!displaySkipOnboarding" mat-stroked-button color="primary" class="notNowBtn" tabindex="-1"
+            (click)="skip()">{{"ENROLL_CONFORMATION_POPUP.SKIP"|translate}}</button>
+    </div>
+</mat-dialog-content>

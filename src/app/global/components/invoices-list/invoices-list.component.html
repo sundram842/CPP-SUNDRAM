@@ -1,0 +1,36 @@
+
+<div  *ngIf="invoiceLoader" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>
+
+<h2 *ngIf="title" mat-dialog-title> {{title}}
+    <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+   
+    <ng-container *ngIf="!invoiceLoader">
+    <section>
+<ng-container *ngIf="invoiceSummary  && invoiceContext === Context.INVOICES">
+    <app-invoice *ngFor="let invoice of invoiceSummary" [invoiceData]="invoice"
+        [invoiceContext]="invoiceContext"></app-invoice>
+</ng-container>
+
+<ng-container *ngIf="groupedData && invoiceContext === Context.INVOICES_LIST">
+    <ng-container *ngFor="let data of groupedData | keyvalue">
+       <div class="appointmentMonth"> {{data.key | date:'MMMM yyyy'}}</div>
+        <app-invoice *ngFor="let invoice of data.value" [invoiceData]="invoice"
+            [invoiceContext]="invoiceContext"></app-invoice>
+    </ng-container>
+</ng-container>
+
+<div *ngIf="invoiceSummary?.length === 0">
+    <div class='no-appointment'>
+        <mat-icon fontSet="material-icons-outlined">description</mat-icon>
+        <p>{{"INVOICE.NO_INVOICES" | translate}}</p>
+    </div>
+</div>
+<ng-container *ngIf="showSummaryError">
+        <p>{{"GLOBAL.ERROR" | translate}}</p>
+</ng-container>
+</section></ng-container>
+</mat-dialog-content>

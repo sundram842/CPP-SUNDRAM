@@ -1,0 +1,49 @@
+<ng-container *ngIf="!cartLoading && !showError && cart">
+    <section class='checkoutWraper'>
+        <section class='titleWrap'>
+            <h2 class='title'>{{"CHECKOUT.CHECKOUT" | translate}}</h2>
+        </section>
+        <section class="checkOutContentWraper">
+            <div class="itemPart">
+                <ng-container *ngFor="let item of cart.items">
+                    <div class="containerOne" *ngIf="item.itemType === itemType.BATCH">
+                        <app-cart-item [cartItem]="item" [customer]="cart.customer"
+                            (sendImpersonationId)="getImpersonationId($event)" />
+                    </div>
+                    <div class="containerTwo" *ngIf="item.itemType === itemType.REGISTRATION">
+                        <app-registration-fee [cartItem]="item" />
+                    </div>
+                </ng-container>
+            </div>
+            <div class="summaryPart">
+                <div class="containerThree">
+                    <app-cart-summary *ngIf="id" (sendUsableCreditPoints)="receiveCreditPoints($event)"
+                        [summary]="cart.priceBreakUp" [usableCreditPoints]="cart.usableCreditPoints" [id]="id"
+                        [userData]="userData" />
+                </div>
+            </div>
+        </section>
+        
+    </section>
+    <section class="footerWrap">
+        <div class="termsWrap">
+            <mat-checkbox (change)="checkBoxStatus($event)" class="" color="primary">{{"CHECKOUT.TERMS_AND_CONDITIONS_INFO" |translate}} <a
+                    target="_blank" href="checkout/terms-conditions">{{"CHECKOUT.TERMS_AND_CONDITIONS"
+                    |translate}}</a></mat-checkbox>
+        </div>
+        <div class="actionWrap">
+            <button [disabled]="paymentButtonStatus" mat-raised-button color="primary" class='proceed-btn'
+                (click)="proceedToCheckout()">
+                {{"CHECKOUT.PROCEED_TO_CHECKOUT" | translate}}
+            </button>
+        </div>
+    </section>
+</ng-container>
+
+<div *ngIf="cartLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>
+
+<div *ngIf="showError">
+    <p>{{ errorMessage }}</p>
+</div>

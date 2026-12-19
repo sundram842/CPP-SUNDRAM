@@ -1,0 +1,8 @@
+<div class="invoiceWrap">
+    <h3>{{'DASHBOARD.ENROLLMENT' | translate}}</h3>
+    <div class='cardwrap'>
+        <app-invoices-list (sendInvoiceLength)="getAppointmentLength($event)" [invoiceContext]="invoiceContext"/>
+        <div class='viewWrap' *ngIf="invoiceLength">
+            <p *ngIf="invoiceLength>0"><button mat-button color="primary" (click)="invoicesListView()">{{'DASHBOARD.VIEW_ALL' | translate}}</button></p>
+        </div>
+    </div>

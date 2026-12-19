@@ -1,0 +1,38 @@
+<ng-container *ngIf="cartItem">
+    <div class="programWraper">
+        <p><span>{{cartItem.title}}</span>
+            <span class="m-blueChip" *ngIf="cartItem.plan && cartItem.plan.title">
+                {{cartItem.plan.title}}
+            </span>
+        </p>
+        <p class="displayName">{{"BATCH.FOR" | translate}} {{customer?.displayName}}</p>
+    </div>
+    <div class='details'>
+        <p>
+            <span>{{"BATCH.WITH" | translate}}</span>
+            <span>{{cartItem.instructor?.displayName ?? '-'}}</span>
+        </p>
+        <p>
+            <span>{{"CHECKOUT.FROM" | translate}}</span>
+            <span>{{(cartItem.from | date) ?? '-'}}</span>
+        </p>
+        <p>
+            <span>{{"BATCH.TO" | translate}}</span>
+            <span>{{(cartItem.to | date) ?? '-'}}</span>
+        </p>
+        <p>
+            <span>{{"BATCH.FEE" | translate}}</span>
+            <span class="feeSection">
+                <ng-container *ngIf="cartItem.basePrice && cartItem.finalPrice">
+                    <span class="basePrice" *ngIf="cartItem.basePrice !== cartItem.finalPrice">
+                        {{(cartItem.basePrice | currency)}}
+                    </span>
+                    <span class="finalPrice">{{(cartItem.finalPrice | currency)}}</span>
+                </ng-container>
+                <ng-container *ngIf="!cartItem.basePrice || !cartItem.finalPrice">
+                    <span> - </span>
+                </ng-container>
+            </span>
+        </p>
+    </div>
+</ng-container>

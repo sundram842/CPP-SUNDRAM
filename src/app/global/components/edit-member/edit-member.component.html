@@ -1,0 +1,102 @@
+<div *ngIf="memberDetailLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>
+
+<h2 mat-dialog-title>
+  <ng-container *ngIf="!editProfileDetails">{{'MEMBERS.EDIT_MEMBER' | translate}}</ng-container>
+  <ng-container *ngIf="editProfileDetails">{{'MEMBERS.EDIT_DETAILS' | translate}}</ng-container>    
+    <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<form [formGroup]="editMemberForm" class="" (ngSubmit)="updateMember()">
+<mat-dialog-content>
+  <p class="sectionHeader">{{'MEMBERS.BASIC_DETAILS' | translate}}</p>
+  <div class="formFieldsContainer">
+      <mat-form-field appearance="outline" class="">
+        <mat-label>{{'MEMBERS.FIRST_NAME' | translate}}</mat-label>
+        <input matInput formControlName="firstName" required />
+
+        <mat-error *ngIf="f['firstName']?.hasError('required')">
+          {{'MEMBERS.FIRST_NAME_REQUIRED' | translate}}
+        </mat-error>
+        <mat-error *ngIf="f['firstName']?.hasError('minlength')">
+          {{'MEMBERS.MIN_LENGTH' | translate}}
+        </mat-error>
+        <mat-error *ngIf="f['firstName']?.hasError('maxlength')">
+          {{'MEMBERS.MAX_LENGTH' | translate}}
+        </mat-error>
+        <mat-error *ngIf="!f['firstName']?.hasError('minlength') && !f['firstName']?.hasError('maxlength') && f['firstName']?.hasError('pattern')">
+          {{'MEMBERS.INVALID_FIRST_NAME' | translate}}
+        </mat-error>
+
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="">
+        <mat-label>{{'MEMBERS.LAST_NAME' | translate}}</mat-label>
+        <input matInput formControlName="lastName" required/>
+        <mat-error *ngIf="f['lastName']?.hasError('required')">
+          {{'MEMBERS.LAST_NAME_REQUIRED' | translate}}
+        </mat-error>
+        <mat-error *ngIf="f['lastName']?.hasError('minlength')">
+          {{'MEMBERS.MIN_LENGTH' | translate}}
+        </mat-error>
+        <mat-error *ngIf="f['lastName']?.hasError('maxlength')">
+          {{'MEMBERS.MAX_LENGTH' | translate}}
+        </mat-error>
+        <mat-error *ngIf="!f['lastName']?.hasError('minlength') && !f['lastName']?.hasError('maxlength') && f['lastName']?.hasError('pattern')">
+          {{'MEMBERS.INVALID_LAST_NAME' | translate}}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="">
+        <mat-label>{{'MEMBERS.GENDER' | translate}}</mat-label>
+        <mat-select formControlName="gender">
+          <mat-option
+            *ngFor="let gender of genders"
+            [value]="gender.value"
+            >{{ gender.label }}</mat-option
+          >
+        </mat-select>
+        <!-- <input matInput formControlName="gender" required/> -->
+        <mat-error *ngIf="f['gender']?.hasError('required')">
+          {{'MEMBERS.GENDER_REQUIRED' | translate}}
+        </mat-error>
+        <mat-error *ngIf="f['gender']?.hasError('minlength')">
+          {{'MEMBERS.MIN_LENGTH' | translate}}
+        </mat-error>
+        <mat-error *ngIf="f['gender']?.hasError('maxlength')">
+          {{'MEMBERS.MAX_LENGTH' | translate}}
+        </mat-error>
+         <mat-error *ngIf="f['gender']?.hasError('whitespace')">
+          {{'MEMBERS.GENDER_WHITESPACE_ERROR' | translate}}
+        </mat-error>
+        <mat-error *ngIf="!f['gender']?.hasError('minlength') && !f['gender']?.hasError('maxlength') && !f['gender']?.hasError('whitespace') && f['gender']?.hasError('pattern')">
+          {{'MEMBERS.INVALID_GENDER' | translate}}
+        </mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="">
+        <mat-label>{{'MEMBERS.DOB' | translate}}</mat-label>
+        <input [matDatepicker]="dobDatePicker" matInput formControlName="dob" [max]="currentDate" required (click)="dobDatePicker.open()" (keydown)="onInputKeyDown($event)"/>
+        <mat-error *ngIf="f['dob']?.hasError('required')">
+          {{'MEMBERS.DOB_REQUIRED' | translate}}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix [for]="dobDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker #dobDatePicker></mat-datepicker>
+      </mat-form-field>  
+
+      <mat-form-field appearance="outline" class="">
+        <mat-label>{{'MEMBERS.CONTACT' | translate}}</mat-label>
+        <input matInput formControlName="mobile" required/>
+        <mat-error *ngIf="f['mobile']?.hasError('required')">
+          {{'MEMBERS.CONTACT_REQUIRED' | translate}}
+        </mat-error>
+        <mat-error *ngIf="f['mobile']?.hasError('whitespace') || f['mobile']?.hasError('minlength') ||f['mobile']?.hasError('maxlength') || f['mobile']?.hasError('pattern') ">
+          {{'MEMBERS.INVALID_CONTACT' | translate}}
+        </mat-error>
+      </mat-form-field>  
+  </div>   
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button type="button" [mat-dialog-close]=false  mat-stroked-button>{{'MEMBERS.CANCEL' | translate}}</button>
+    <button type="submit" [disabled]="!editMemberForm?.valid || !editMemberForm.dirty" mat-raised-button color="primary">
+      {{'MEMBERS.UPDATE_DETAILS' | translate}}</button>
+</mat-dialog-actions>
+</form>
+   

@@ -1,0 +1,63 @@
+<h2 mat-dialog-title class="customHeader">
+    <section *ngIf="memberInfo" class='cutomHeaderWrap'>
+        <div class='leftSction'>
+         <span [ngClass]="{'longHeader': isLongText(memberInfo.displayName)}" *ngIf="memberInfo.displayName">{{memberInfo.displayName}}</span>
+        </div>
+        <div class='rightSection'>
+            <button class="inviteBtn" mat-stroked-button color="primary" tabindex="-1" (click)="inviteMember(id)" *ngIf="isShowReferral">
+                <mat-icon>link</mat-icon>Invite </button>
+            <button class="onBoardingBtn" *ngIf="pendingOnboarding" (click)="onboardingDetails(memberInfo.id)" mat-stroked-button tabindex="-1"><mat-icon>edit</mat-icon>
+                {{"STUDENT_SELECTION.CUSTOM_ADDRESS_TITLE"|translate}} </button>
+            <button class="editMemberBtn" mat-stroked-button tabindex="-1" (click)="editMember()"><mat-icon>edit</mat-icon>
+                {{'MEMBERS.EDIT_MEMBER' | translate}} </button>
+        </div>
+    </section>
+    
+    <section *ngIf="memberInfo" class='respcutomHeaderWrap'>
+        <div class='leftSction'>
+
+            <span class="dispName">{{memberInfo.displayName}}</span>
+        </div>
+        <div class="chipDetails" *ngIf="memberInfo">
+            <span *ngIf="memberInfo.isPrimary" class='m-blueChip'>{{'MEMBERS.PRIMARY_ACCOUNT' | translate}}</span>
+            <span *ngIf="memberInfo.isStudent" class='m-greenChip'>{{'MEMBERS.STUDENT' | translate}}</span>
+        </div>
+        <div class='rightSection'>
+            <button class="inviteBtn" mat-stroked-button color="primary" tabindex="-1" (click)="inviteMember(id)" *ngIf="isShowReferral">
+                <mat-icon>link</mat-icon>Invite </button>
+            <button class="editMemberBtn" mat-stroked-button tabindex="-1" (click)="editMember()"><mat-icon>edit</mat-icon>
+                {{'MEMBERS.EDIT_MEMBER' | translate}} </button>
+                <button class="onBoardingBtn" *ngIf="pendingOnboarding" (click)="onboardingDetails(memberInfo.id)" mat-stroked-button tabindex="-1"><mat-icon>edit</mat-icon>
+                    {{"STUDENT_SELECTION.CUSTOM_ADDRESS_TITLE"|translate}} </button>
+        </div>
+    </section>
+    <a [mat-dialog-close]="isCallMemberDetails"><em></em><em></em></a>
+</h2>
+<div class="chipDetailsList" *ngIf="memberInfo">
+    <span *ngIf="memberInfo.isPrimary" class='m-blueChip'>{{'MEMBERS.PRIMARY_ACCOUNT' | translate}}</span>
+        <span *ngIf="memberInfo.isStudent" class='m-greenChip'>{{'MEMBERS.STUDENT' | translate}}</span>
+</div>
+<mat-dialog-content>
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" class="dashBoardTabsModal "
+        (selectedTabChange)="onTabChange($event)">
+        <mat-tab label="{{'DASHBOARD.DETAILS' | translate}}">
+            <app-member-basic-details (memberInfo)="getMemberInfo($event)" [detailContext]="detailContext"
+                [impersonationId]="id" [selectedTab]="selectedTab" />
+        </mat-tab>
+        <mat-tab label="{{'DASHBOARD.UPCOMING_CLASSES' | translate}}">
+            <section class="appoinment-list">
+            <app-member-appointment-list [impersonationId]="id" [selectedTab]="selectedTab" />
+        </section>
+        </mat-tab>
+        <mat-tab label="Rewards">
+
+                <section class='rewardWrap'>
+                    <app-reward [impersonationId]="id" [selectedTab]="selectedTab" />
+                </section>
+            
+            <section class='walletWraper'>
+                <app-reward-transaction [impersonationId]="id" [selectedTab]="selectedTab" />
+            </section>
+        </mat-tab>
+    </mat-tab-group>
+</mat-dialog-content>

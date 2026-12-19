@@ -1,0 +1,18 @@
+<!-- ?Page Enrollment List page with Past and Current Enrollments -->
+ <h2 mat-dialog-title>Enrollments <a [mat-dialog-close]><em></em><em></em></a></h2>
+ <mat-dialog-content>
+    <section>
+          <!-- ?Current Enrollments-->
+        <div class="currentEnrollmentsWrap">
+            <div class="appoinment">
+                <app-enrollment [enrollmentContext]="enrollmentContext"></app-enrollment>
+            </div>
+        </div>
+
+        <!-- ?Past Enrollments-->
+
+        <div class="appointmentMonth"> PAST ENROLLMENTS</div>
+        <app-enrollments></app-enrollments>
+    </section>
+ </mat-dialog-content>
+ <mat-dialog-actions></mat-dialog-actions>

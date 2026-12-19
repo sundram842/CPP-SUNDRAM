@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>
+    {{"CHECKOUT.CLEAR_CART_TITLE" | translate}}
+</h2>
+<mat-dialog-content>
+   <p>{{"CHECKOUT.CLEAR_CART_CONFIRMATION_TEXT" | translate}}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-button (click)="dialogClose(false)" tabindex="-1">{{"CHECKOUT.STAY_ON_CHECKOUT" | translate}}</button>
+    <button mat-raised-button color='primary' (click)="dialogClose(true)">{{"CHECKOUT.OK_GOT_IT" | translate}}</button>
+</mat-dialog-actions>

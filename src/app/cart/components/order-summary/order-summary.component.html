@@ -1,0 +1,68 @@
+<section class='orderSummaryWraper' *ngIf="order">
+    <h2 class='title' *ngIf="!isSmallScreen">{{"PAYMENT.ORDER_SUMMARY" | translate}}</h2>
+    <section class='summaryContentWrap'>
+        <div class='orderDetailsWraper'>
+            <ng-container *ngFor="let item of order.items">
+                <div class='section1' *ngIf="item.itemType === itemType.BATCH">
+                    <div class="typicalFlex">
+                        <div class='section-header'>{{item.title}}
+                            <p class='classFor'>
+                                <span>{{"BATCH.FOR" | translate}} {{order.customer?.displayName}} </span>
+                                <!-- <span>13 Sessions</span> -->
+                            </p>
+                        </div>
+                        <span class="evenTprice">
+                            <ng-container *ngIf="item.basePrice && item.finalPrice">
+                                <del *ngIf="item.basePrice !== item.finalPrice">{{(item.basePrice |
+                                    currency)}}</del>
+                                <p class='customBoldText'><span></span>{{(item.finalPrice | currency)}}</p>
+                            </ng-container>
+                            <ng-container *ngIf="!item.basePrice || !item.finalPrice">
+                                <span> - </span>
+                            </ng-container>
+
+                            <!-- <p class='promoText'>Promo applied</p> -->
+
+                        </span>
+                    </div>
+                </div>
+                <div class='section2' *ngIf="item.itemType === itemType.REGISTRATION">
+                    <p class="typicalFlex">
+                        <span class='section-header'>{{item.title}}</span>
+                        <span class='customBoldText'>{{item.finalPrice | currency}}</span>
+                    </p>
+                </div>
+            </ng-container>
+            <ng-container *ngIf="order?.priceBreakUp">
+                <app-cart-summary [summary]="order?.priceBreakUp"></app-cart-summary>
+            </ng-container>
+        </div>
+        <div class='thankYouWraper'>
+            <div class="customWidthWrapper"> 
+            <div class="thankYouSec">
+                <h1>{{"PAYMENT.THANK_YOU" | translate}}</h1>
+                <h4 [class]="order.status"><mat-icon fontSet="material-icons-outlined">check_circle</mat-icon>{{"PAYMENT.TITLE." + order.status | translate}}</h4>
+                <p class="statusMsg">{{"PAYMENT.MESSAGE." + order.status | translate}}</p>
+            </div>
+            <div class="orderDetails" *ngIf="order">
+                <app-order-details [order]="order"></app-order-details>
+            </div>
+            <!-- <div class="actionButtons">
+                <button mat-stroked-button color="primary" class='downLoadBtn'><mat-icon fontSet="material-icons-outlined">receipt</mat-icon>{{'GLOBAL.Download' | translate}}</button>
+                <button mat-stroked-button color="primary" class='emailResend'><mat-icon fontSet="material-icons-outlined">mail</mat-icon>{{'GLOBAL.Resend'| translate}}</button>
+            </div> -->
+            <div class="classesExplore"> 
+            <button mat-raised-button color="primary" (click)="navigateToClasses()">{{"PAYMENT.EXPLORE_MORE_CLASSES" | translate}}</button>
+        </div>
+    </div>
+        </div>
+    </section>
+</section>
+
+<div *ngIf="orderLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>
+
+<div *ngIf="showError">
+    <p>{{ errorMessage }}</p>
+</div>

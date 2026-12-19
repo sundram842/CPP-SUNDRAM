@@ -1,0 +1,9 @@
+<div class="appointmentWrap">
+    <h3>{{'DASHBOARD.UPCOMING_CLASSES' | translate}}</h3>
+    <div class='cardwrap'>
+        <app-appointments-list (sendAppointmentLength)="getAppointmentLength($event)" [appointmentContext]="appointmentContext"/>
+        <div *ngIf="appointmentLength "class='viewWrap'>    
+            <p *ngIf="appointmentLength>0"><button mat-button color="primary" (click)="appointmentListView()">{{'DASHBOARD.VIEW_ALL' | translate}}</button></p>
+        </div>
+    </div>
+</div>

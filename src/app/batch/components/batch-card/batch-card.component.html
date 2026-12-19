@@ -1,0 +1,57 @@
+<ng-container *ngFor="let batch of batches; let i = index">
+    <div class="card" [routerLink]="['/classes/view/', batch?.id]">
+        <div class="classWrap">
+            <p class='classname'>{{batch?.title ?? "-"}}</p>
+            <p class='subtitle'><span>{{'BATCH.BY' | translate}} </span>{{batch?.instructor?.displayName ?? "-"}}</p>
+        </div>
+        <p class="customStatusBlock">
+            <span class='m-blueChip' *ngIf="batch?.upComing">{{'BATCH.UPCOMING' | translate}}</span>
+            <span class='m-orangeChip' *ngIf="batch?.waitList">{{'BATCH.WAIT_LIST' | translate}}</span>
+        <span class='m-greenChip' *ngIf="!batch?.waitList && batch?.onGoing">{{'BATCH.ONGOING' | translate}}</span>
+
+        </p>
+        <div class='scheduleSection'>
+            <p class="datePaymentAdjust"><mat-icon fontSet="material-icons-outlined">date_range</mat-icon>
+                <span>
+                    <ng-container>{{
+                      (batch?.startDate | date : "MMM d, y") ?? "-"
+                      }}</ng-container>
+                    <span>&nbsp;{{ "BATCH.TO" | translate }}&nbsp;</span>
+                    <ng-container>{{
+                      (batch?.endDate | date : "MMM d, y") ?? "-"
+                      }}</ng-container>
+                  </span>
+            </p>
+            <p><mat-icon fontSet="material-icons-outlined">schedule</mat-icon><span>
+                    <ng-container>{{(batch?.startDate | date:
+                        'HH:mm') ?? "-"}} {{'BATCH.TO' | translate}} {{(batch?.endDate | date: 'HH:mm') ??
+                        "-"}}</ng-container>
+                    <div>
+                        <ng-container>
+                            <app-week-recurrence [specialDays]="batch"></app-week-recurrence>
+                        </ng-container>
+                    </div>
+
+                </span></p>
+            <p>
+                <mat-icon fontSet="material-icons-outlined">group</mat-icon>
+                <ng-container *ngIf="batch.eligibilityCriteria && batch.eligibilityCriteria.length>0">
+                    <app-eligibility-criteria [eligibilityCriteria]="batch.eligibilityCriteria" />
+                </ng-container>
+                <span *ngIf="!batch.eligibilityCriteria">{{'BATCH.FOR_EVERYONE'| translate}}</span>
+            </p>
+            <p><mat-icon fontSet="material-icons-outlined">location_on</mat-icon>
+                <!-- <ng-container*ngIf="batch?.location?.displayName">{{batch?.location?.displayName ??
+                    "-"}}, {{batch?.location?.stateCode ?? "-"}}</ng-container*ngIf=>
+                <ng-container *ngIf="!batch?.location?.displayName"><span*ngIf="!batch?.location?.streetNumber">{{batch?.location?.streetNumber}},
+                    </span*ngIf=><span *ngIf="batch?.location?.streetName">{{batch?.location?.streetName}},</span><span *ngIf="batch?.location?.postalCode">{{batch?.location?.postalCode}}</span></ng-container> -->
+            <span>{{batch?.location?.displayName}}</span>
+                    </p>
+                    <p class="datePaymentAdjust">
+                        <mat-icon fontSet="material-icons-outlined">payments</mat-icon>
+                        <span>{{ (batch?.batchFee | currency) ?? "-"}}</span>
+
+                    </p>
+        </div>
+    </div>
+</ng-container>

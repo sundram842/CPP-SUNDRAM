@@ -1,0 +1,35 @@
+<div *ngIf="invoiceData && invoiceData.orderId" (click)="invoiceDetails(invoiceData.orderId)">
+    <div class="appoinment">
+        <div class="appoinmentWrapDetails">
+        <!-- <p *ngIf="invoiceContext===context.INVOICES_LIST">{{(invoiceData.paidOn | date:'MMM d, y') ?? "-"}}</p> -->
+        <div><mat-icon fontSet="material-icons-outlined">description</mat-icon></div>
+        <div class='nameWrap invoicenameWrap'>
+            <ng-container *ngFor="let item of invoiceData?.items">
+                <ng-container *ngIf="item.default">
+                    <p class='heading customHeadingWrap'  matTooltip="{{item.title}}">{{item.title ?? "-"}}</p>
+                    <p class="smallblock" *ngIf="!item?.plan?.default && (invoiceData.items?.length ?? 0)- registrationItemsLength>1">
+                        <span *ngIf="!item?.plan?.default">{{item?.plan?.title}}</span>
+                        <ng-container *ngIf="(invoiceData.items?.length ?? 0)- registrationItemsLength>1">
+                            <span class="middot">&bull;</span><span>{{((invoiceData.items?.length ?? 0) - registrationItemsLength)- 1 }}&nbsp; <ng-container
+                                    *ngIf="((invoiceData.items?.length ?? 0) - 1) > 0">
+                                    {{
+                                    (((invoiceData.items?.length ?? 0) - 1) === 1 ? 'INVOICE.MORE_CLASS' : 'INVOICE.MORE_CLASSES') |
+                                    translate
+                                    }}
+                                </ng-container></span>
+                        </ng-container>
+                    </p>
+                </ng-container>
+            </ng-container>
+            <p class="scheduleDetails customTextWrap" matTooltip="{{invoiceData.for?.firstName}} {{invoiceData.for?.lastName}}">{{'INVOICE.FOR' | translate}}&nbsp;{{invoiceData.for?.firstName}}
+                {{invoiceData.for?.lastName}}</p>
+        </div>
+        </div>
+        <div class='chipWrapDetails'>
+            <span>
+                <mat-icon>chevron_right</mat-icon>
+            </span>
+        </div>
+        <span class='responsiveChevron'><mat-icon>chevron_right</mat-icon></span>
+    </div>
+</div>

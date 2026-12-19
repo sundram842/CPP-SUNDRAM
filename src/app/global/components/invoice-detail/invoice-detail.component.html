@@ -1,0 +1,209 @@
+<h2 mat-dialog-title *ngIf="!invoiceLoader">
+ <span class="title" matTooltip="{{defaultItemTitle}}">{{defaultItemTitle ?? "-"}}</span>
+  <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<div *ngIf="invoiceLoader" class="pageLoader">
+  <div class="lds-dual-ring"></div>
+</div>
+<ng-container *ngIf="invoiceDetails?.orderId && !showDetailError">
+
+  <mat-dialog-content *ngIf="invoiceDetails">
+
+    <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="detailTabChanged($event)">
+      <mat-tab label="DETAILS">
+        <section class="invoiceSection">
+          <!--?Basic Details Section-->
+          <div class="sectionWrap">
+            <p class="sectionTitle">{{'INVOICE.BASIC_DETAILS' | translate}}</p>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.ORDER_ID' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.orderReference ?? '-'}}</p>
+              </div>
+            </div>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.STUDENT' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails?.customer?.displayName ?? '-'}}</p>
+              </div>
+            </div>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.CLASS' | translate}}</p>
+              </div>
+              <p class="contentPart">{{defaultItemTitle}}</p>
+            </div>
+          </div>
+          <!--?Plans Opted Section-->
+          <div *ngIf="displayPlan" class="sectionWrap">
+            <ng-container>
+              <p class="sectionTitle">{{'INVOICE.PLAN_OPTED' | translate}}</p>
+              <div class="planSection">
+                <!--?plan-->
+                <div class="planTitle">{{plan?.title ?? '-'}}</div>
+                <ul *ngFor="let item of items">
+                  <li>{{item.title}}</li>
+                  <!-- <li>Rhythmic dance</li> -->
+                </ul>
+              </div>
+            </ng-container>
+
+          </div>
+
+          <div class="sectionWrap paymentSection">
+            <p class="sectionTitle">{{'INVOICE.PAYMENT_DETAILS' | translate}}</p>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.AMOUNT' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>
+                  <span>${{invoiceDetails.priceBreakUp?.totalPrice ?? '-'}}</span>
+                </p>
+              </div>
+            </div>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.STATUS' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p *ngIf="invoiceDetails.paymentDetails?.status===status.PAID"><span
+                    class="s-greenChip">{{invoiceDetails.paymentDetails?.status}}</span></p>
+                <p *ngIf="invoiceDetails.paymentDetails?.status===status.INITIATED"><span
+                    class="s-orangeChip">{{invoiceDetails.paymentDetails?.status}}</span></p>
+                <p *ngIf="invoiceDetails.paymentDetails?.status===status.FAILED"><span
+                    class="s-redChip">{{invoiceDetails.paymentDetails?.status}}</span></p>
+              </div>
+            </div>
+            <div class="appointmentDetails">
+              <div class='labels'>
+                <p>{{'INVOICE.PAID_ON' | translate}}</p>
+              </div>
+              <div class="contentPart">
+                <p>{{invoiceDetails.paidOn | date:'MMM d, y'}}</p>
+              </div>
+            </div>
+            <!-- <div class="appointmentDetails">
+              <div class='labels'>
+                <p>Payment method</p>
+              </div>
+              <div class="contentPart">
+                <p>Card ending with 4526</p>
+              </div>
+            </div> -->
+          </div>
+
+          <!--?Payment Summary Details Accordian-->
+          <div class="sectionWrap">
+            <mat-accordion class="paymentSummaryAccordian">
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>
+                    <span>{{'INVOICE.PAYMENT_SUMMARY' | translate}}</span> <span> {{'INVOICE.VIEW_DETAILS' |
+                      translate}}</span>
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <section class="contentSection">
+                  <div class="sectionOne">
+                    <div class="appointmentDetails">
+                      <div class='labels'>
+                        <p>{{'CHECKOUT.SUB_TOTAL' | translate}}</p>
+                      </div>
+                      <div class="contentPart">
+                        <p>${{invoiceDetails.priceBreakUp?.subTotal ?? '-'}}</p>
+                      </div>
+                    </div>
+                    <div *ngIf="invoiceDetails.priceBreakUp?.usedRewardPoints" class="appointmentDetails">
+                      <div class='labels'>
+                        <p>{{"CHECKOUT.USED_CREDIT_POINTS" | translate}}</p>
+                      </div>
+                      <div class="contentPart">
+                        <p>- {{invoiceDetails.priceBreakUp?.usedRewardPoints  ?? '-'}} {{"CHECKOUT.POINTS" | translate}}</p>
+                      </div>
+                    </div>
+                    <div *ngIf="registrationItems?.length" class="appointmentDetails">
+                      <div class='labels'>
+                        <p>{{'INVOICE.REGISTRATION_FEES' | translate}}</p>
+                      </div>
+                      <div class="contentPart">
+                        <p>${{registrationItems?.[0]?.basePrice ?? "-"}}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sectionTwo">
+                    <div *ngIf="invoiceDetails.priceBreakUp?.taxAmount!==0" class="appointmentDetails">
+                      <div class='labels'>
+                        <p>{{'INVOICE.TAXES' | translate}}</p>
+                      </div>
+                      <div class="contentPart">
+                        <p>${{invoiceDetails.priceBreakUp?.taxAmount ??"-"}}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sectionThree">
+                    <div class="appointmentDetails">
+                      <div class='labels'>
+                        <p>{{'INVOICE.TOTAL_AMOUNT' | translate}}</p>
+                      </div>
+                      <div class="contentPart">
+                        <p>${{invoiceDetails.priceBreakUp?.totalPrice ?? '-'}}</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </mat-expansion-panel>
+            </mat-accordion>
+          </div>
+        </section>
+
+      </mat-tab>
+      <mat-tab label="ENROLLMENT RESPONSES">
+
+        <section class="enrollmentResponsesWrap">
+          <div class="sectionHeader">{{medicalDetailTitle}}</div>
+          <div class="responsWrap" *ngFor="let item of allergyTitleArr  let i = index">
+            <span class="counter">{{i+1}}</span>
+            <div>
+              <p>{{item.title}}</p>
+
+              <p *ngIf="item.title===enrollmentText.ANY_ALLERGIES">{{enrollmentAnswers?.medicalAllergies}}</p>
+              <p *ngIf="item.title===enrollmentText.MEDICAL_HISTORY">{{enrollmentAnswers?.medicalHistory}} </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="sectionHeader">{{guardianTitle}}</div>
+            <div class="responsWrap" *ngFor="let item of guardianTitleArr  let i = index">
+              <span class="counter">{{i+1}}</span>
+              <div>
+                <p *ngIf="item.name !==enrollmentText.RELATION1 && item.name !==enrollmentText.RELATION2">{{item.title.en}}</p>
+                <p *ngIf="item.title.en===enrollmentText.GUARDIAN1">{{guardian1}} ({{relation1}})</p>
+                <!-- <p *ngIf="item.name===enrollmentText.RELATION1">{{relation1}}</p> -->
+                <p *ngIf="item.title.en===enrollmentText.GUARDIAN2">{{guardian2}} ({{relation2}}) </p>
+                <!-- <p *ngIf="item.name===enrollmentText.RELATION2">{{relation2}}</p> -->
+                <p *ngIf="item.title.en===enrollmentText.EMERGENCY_CONTACT">{{emergencyContact}} </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </mat-tab>
+    </mat-tab-group>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="customActions">
+    <button mat-button>{{'INVOICE.GET_HELP' | translate}}</button>
+    <!-- <button mat-raised-button color="primary" class="pay-now-btn">{{'INVOICE.DOWNLOAD_INVOICE' | translate}}</button> -->
+  </mat-dialog-actions>
+</ng-container>
+
+<div *ngIf="!invoiceDetails?.orderId && !showDetailError && !invoiceLoader">
+  {{'INVOICE.ERROR_MESSAGE' | translate}}
+</div>
+<div *ngIf="showDetailError">
+  {{'GLOBAL.ERROR' | translate}}
+</div>

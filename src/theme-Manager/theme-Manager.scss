@@ -1,0 +1,73 @@
+@import 'colour-palette-repo.scss';
+@function create-light-theme($primary, $accent, $warn) {
+  $theme-primary: mat.define-palette($primary, 500);
+  $them-accent: mat.define-palette($accent, 500);
+  $them-warn: mat.define-palette($warn, 500);
+  $theme: mat.define-light-theme(
+    (
+      color: (
+        primary: $theme-primary,
+        accent: $them-accent,
+        warn: $them-warn,
+      ),
+    )
+  );
+  @return $theme;
+}
+
+$rudra: create-light-theme($md-orangePrimary, $md-myaccent, $md-warn);
+$blue: create-light-theme($md-primaryBlue, $md-myaccent, $md-warn);
+$maroon: create-light-theme($md-primaryMaroon, $md-myaccent, $md-warn);
+$violet: create-light-theme($md-violet, $md-myaccent, $md-warn);
+//custom typography
+$my-typography: mat.define-typography-config(
+  $font-family: var(--custom-font),
+);
+@include mat.typography-hierarchy($my-typography);
+@include mat.button-typography($my-typography);
+@include mat.dialog-typography($my-typography);
+@include mat.table-typography($my-typography);
+@include mat.stepper-typography($my-typography);
+@include mat.checkbox-typography($my-typography);
+@include mat.radio-typography($my-typography);
+@include mat.select-typography($my-typography);
+@include mat.menu-typography($my-typography);
+@include mat.list-typography($my-typography);
+@include mat.form-field-typography($my-typography);
+@include mat.input-typography($my-typography);
+@include mat.option-typography($my-typography);
+@include mat.paginator-typography($my-typography);
+@include mat.sidenav-typography($my-typography);
+@include mat.slide-toggle-typography($my-typography);
+@include mat.snack-bar-typography($my-typography);
+@include mat.tooltip-typography($my-typography);
+@include mat.tree-typography($my-typography);
+@include mat.progress-spinner-typography($my-typography);
+@include mat.datepicker-typography($my-typography);
+
+// @include mat-expansion-panel-header-typography($my-typography);
+// @include mat.icon-typography($my-typography);
+// @include mat.expansion-panel-typography($my-typography);
+// @include mat-grid-list-typography($my-typography);
+// @include mat.sort-header-typography($my-typography);
+// @include mat.chip-typography($my-typography);
+// @include mat.tab-group-typography($my-typography);
+
+.orange-theme {
+  @include mat.all-component-themes($rudra);
+
+  .mat-mdc-raised-button.mat-primary {
+    color: var(--color1);
+  }
+}
+
+.blue-theme {
+  @include mat.all-component-themes($blue);
+}
+
+.maroon-theme {
+  @include mat.all-component-themes($maroon);
+}
+.voilet-theme {
+  @include mat.all-component-themes($violet);
+}

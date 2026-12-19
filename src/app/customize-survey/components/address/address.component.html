@@ -1,0 +1,30 @@
+<form *ngIf="addressForm" [formGroup]="addressForm" class="address-form">
+
+    <div class="sd-clearfix sd-row">
+        <app-survey-text-box [form]="addressForm" controlName="addressLine1" [formErrors]="addressLine1Errors" labelKey="ADDRESS_LINE1" [changeDetectorRef]="changeDetectorRef" style="width: 100%;" />
+    </div>
+
+    <div class="sd-clearfix sd-row">
+        <app-survey-text-box [form]="addressForm" controlName="addressLine2" [formErrors]="addressLine2Errors" labelKey="ADDRESS_LINE2"
+            [changeDetectorRef]="changeDetectorRef" style="width: 100%;" />
+    </div>
+
+    <div class="criticaldataRow">
+        <div class="sd-clearfix sd-row sd-row--multiple">
+            <div class="cityInput">
+                <app-survey-text-box [form]="addressForm" controlName="city" [formErrors]="cityErrors" labelKey="ADDRESS_CITY" [changeDetectorRef]="changeDetectorRef" style="width: 100%;" />
+            </div>
+
+            <div class="stateInput">
+                <app-survey-state [form]="addressForm" controlName="state" [formErrors]="stateError" labelKey="ADDRESS_STATE" style="width: 100%;" />
+            </div>
+
+
+            <div class="zipInput">
+                <app-survey-text-box [form]="addressForm" controlName="postalCode" [formErrors]="postalCodeErrors"
+                    labelKey="ADDRESS_ZIP" [changeDetectorRef]="changeDetectorRef" style="width: 100%;" />
+            </div>
+
+        </div>
+    </div>
+</form>

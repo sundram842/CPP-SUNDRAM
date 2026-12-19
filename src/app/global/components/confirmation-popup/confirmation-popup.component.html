@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>
+    {{"PAYMENT.CANCEL_PAYMENT" | translate}}
+    <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+    <p class="confrimMsz">{{"PAYMENT.CONFIRMATION_MESSAGE" | translate}}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button mat-raised-button tabindex="-1" color='primary' class="yesCancelBtn" (click)="dialogClose(true)">
+        {{"PAYMENT.YES_CANCEL" | translate}}
+    </button>
+</mat-dialog-actions>

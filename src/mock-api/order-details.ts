@@ -1,0 +1,78 @@
+export const orderDetails = {
+  data: {
+    id: '41b385d8-d717-4262-8bb6-a435c7dc3efb',
+    paidOn: '2023-12-21T11:17:56.590Z',
+    customer: {
+      id: 47,
+      displayName: null,
+      firstName: 'Revanth',
+      lastName: 'kammula',
+    },
+    items: [
+      {
+        id: 188,
+        title: 'CLASSICAL, NJ - EVERY SUNDAY',
+        batchId: 6,
+        basePrice: '50',
+        finalPrice: '0',
+        from: '2023-10-19T21:30:00.000Z',
+        to: null,
+        plan: {
+          title: '3 Months',
+          default: false,
+          discountType: 'flat',
+          discountValue: 50,
+          applicableBatchIds: [77],
+        },
+        default: true,
+      },
+      {
+        id: 189,
+        title: 'URBAN HIP HOP - EDISON, NJ - EVERY SUNDAY',
+        batchId: 77,
+        basePrice: '1450',
+        finalPrice: '1400',
+        from: '2023-12-24T06:00:00.000Z',
+        to: '2024-01-27T07:00:00.000Z',
+        plan: {
+          title: '3 Months',
+          default: false,
+          discountType: 'flat',
+          discountValue: 50,
+          applicableBatchIds: [77],
+        },
+        default: true,
+      },
+      {
+        id: 190,
+        title: 'Registratio Fee',
+        batchId: null,
+        basePrice: '25',
+        finalPrice: '25',
+        from: '2023-12-21T11:17:53.071Z',
+        plan: null,
+        default: true,
+      },
+    ],
+    owner: {
+      email: 'revanthkammula9@logisofttechinc.com',
+      mobile: '2345678448',
+      lastName: 'kammula',
+      firstName: 'Revanth',
+    },
+    paymentDetails: {
+      status: 'succeeded',
+    },
+    priceBreakUp: {
+      subTotal: '1425',
+      taxAmount: '28.5',
+      discounts: [],
+      tax: {
+        title: 'state_tax',
+        rateType: 'percentage',
+        rate: 2,
+      },
+      totalPrice: '1453.5',
+    },
+  },
+};

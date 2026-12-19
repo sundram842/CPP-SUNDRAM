@@ -1,0 +1,88 @@
+export const cartData = {
+  data: {
+    items: [
+      {
+        batchId: 1,
+        title: 'Hip-hop',
+        code: 'HH001',
+        basePrice: 600,
+        finalPrice: 500,
+        from: '2023-12-30T00:00:00',
+        to: '2024-04-30T00:00:00',
+        includeInOrderRequest: true,
+        itemType: 'batch',
+        plan: {
+          default: true,
+          title: '3 months',
+          applicableBatchIds: [2],
+          discountType: 'percentage',
+          discountValue: 2,
+        },
+        instructor: {
+          id: '123e4567-e89b-12d3-a456-426614174001',
+          displayName: 'JohnInstructor',
+          firstName: 'John',
+          lastName: 'Doe',
+        },
+      },
+      {
+        batchId: 2,
+        title: 'BollyWood on Sunday',
+        code: 'HH0012',
+        basePrice: 300,
+        finalPrice: 300,
+        from: '2024-05-30T00:00:00',
+        to: '2024-08-30T00:00:00',
+        includeInOrderRequest: false,
+        itemType: 'batch',
+        instructor: {
+          id: '123e4567-e89b-12d3-a456-426614174001',
+          displayName: 'JohnInstructor',
+          firstName: 'John',
+          lastName: 'Doe',
+        },
+        plan: {
+          default: false,
+          title: '3 months',
+          applicableBatchIds: [2],
+          discountType: 'percentage',
+          discountValue: 2,
+        },
+      },
+      {
+        title: 'Registratio Fee',
+        finalPrice: 25,
+        from: '2023-12-30T00:00:00',
+        to: '2024-04-30T00:00:00',
+        includeInOrderRequest: true,
+        itemType: 'registration',
+      },
+    ],
+    customer: {
+      id: '123e4567-e89b-12d3-a456-426614174002',
+      displayName: 'JohnCustomer',
+      firstName: 'John',
+      lastName: 'Doe',
+    },
+    from: '2023-12-30T00:00:00',
+    to: '2024-04-30T00:00:00',
+    priceBreakUp: {
+      subTotal: 775,
+      discountAmount: 50,
+      taxAmount: 0,
+      discounts: [
+        {
+          discountSource: 'coupon',
+          disount: 50,
+          discountLevel: 'order_level',
+        },
+      ],
+      tax: {
+        title: 'NJ Tax',
+        rateType: 'percentage',
+        rate: 2,
+      },
+      totalPrice: 725,
+    },
+  },
+};

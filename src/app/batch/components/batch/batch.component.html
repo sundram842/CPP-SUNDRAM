@@ -1,0 +1,44 @@
+<section class="classListWraper">
+    <section class='classesWrap'>
+        <section class='titleWrap' *ngIf="size === screenSize.web">
+            <!-- <button mat-stroked-button routerLink="/dashboard" class="back-btn"> <mat-icon>chevron_left</mat-icon>Back</button> -->
+              <!--?remove this empty element after useage of above button, this is for structure purpose-->
+            <div style="width: 84px;"></div>
+            <h2 class='title'>{{'BATCH.CLASSES' | translate}}</h2>
+            <div class="viewControlButtons">
+                <mat-button-toggle-group [(ngModel)]="selectedView" (change)="onToggleChange($event.value)">
+                    <mat-button-toggle value="list" mat-button-toggle-checked="true">
+                        <mat-icon>list</mat-icon>
+                    </mat-button-toggle>
+                    <mat-button-toggle value="grid">
+                        <mat-icon>grid_view</mat-icon>
+                    </mat-button-toggle>
+                </mat-button-toggle-group>
+            </div>
+        </section>
+        <ng-container>
+            <app-filters (filterValueEmitter)="filtersValue($event)" [classesCount]="classesCount" />
+        </ng-container>
+        <!-- </section> -->
+        <div class="classesTable mat-elevation-z2" *ngIf="selectedView === view.LIST && !batchesLoading && !showError">
+            <app-batch-list [batchList]="batchList" />
+        </div>
+        <div *ngIf="selectedView === view.GRID && !batchesLoading" class="classListGridView">
+            <app-batch-card [batchList]="batchList" />
+        </div>
+        <div *ngIf="batchesLoading" class="pageLoader">
+            <div class="lds-dual-ring"></div>
+        </div>
+        <div *ngIf="showError">
+            <!-- <p>{{ errorMessage }}</p> -->
+            <div class="classesNotFound">
+                <img class="imgNotFound" src={{noRecordsFound}} alt="batches not found" />
+                <h3 class="headText">Batches not found</h3>
+                <p class="paraText">No batches found for the currently applied filters. Change the filters and try again.</p>
+            </div>
+        </div>
+    </section>
+    <!-- <section class='classListWraperResponsive'>
+        <app-batch-card [batchList]="batchList" />
+    </section> -->
+</section>

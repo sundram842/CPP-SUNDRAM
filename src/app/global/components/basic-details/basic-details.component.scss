@@ -1,0 +1,16 @@
+.appointmentDetails .headerContainer {
+  display: flex;
+  align-items: center;
+}
+
+.sectionHeader {
+  margin-right: 5px;
+}
+
+.editIcon {
+  font-size: 16px;
+}
+
+button[mat-icon-button] {
+  margin-left: 5px;
+}

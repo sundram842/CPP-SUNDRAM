@@ -1,0 +1,32 @@
+
+  <div *ngIf="appointmentsLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+  </div>
+  <!-- appointment list -->
+<h2 *ngIf="title" mat-dialog-title> {{title}}
+      <a [mat-dialog-close]><em></em><em></em></a>
+</h2>
+<mat-dialog-content>
+  <ng-container *ngIf="!appointmentsLoading">
+<ng-container *ngIf="appointmentData?.length!==0">
+  <ng-container *ngIf="appointmentData">
+    <app-appointment *ngFor="let appointment of appointmentData " [appointmentData]="appointment" [appointmentContext]="appointmentContext" [impersonationId]="impersonationId" />
+  </ng-container>
+  <!-- <div class="" *ngIf="appointmentContext !== context.APPOINTMENTS">
+    <div *ngIf="groupedData">
+      <div *ngFor="let data of groupedData | keyvalue">
+        {{data.key | date:'MMMM'}}
+        <app-appointment *ngFor="let appointment of data.value" [appointmentData]="appointment" />
+      </div>
+    </div>
+  </div> -->
+</ng-container>
+<div *ngIf="appointmentData?.length===0" class='no-appointment'>
+  <mat-icon *ngIf="appointmentContext === context.APPOINTMENTS" fontSet="material-icons-outlined">schedule</mat-icon>
+  <p>{{"APPOINTMENT_ERROR_MSGS.NO_APPOINTMENTS_AVAILABLE" | translate}}</p>
+</div>
+<ng-container *ngIf="showError">
+      <p>{{"GLOBAL.ERROR" | translate}}</p>
+</ng-container>
+</ng-container>
+</mat-dialog-content>

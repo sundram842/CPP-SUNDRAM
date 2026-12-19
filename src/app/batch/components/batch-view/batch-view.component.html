@@ -1,0 +1,382 @@
+<section class="classDetailsWraper" *ngIf="batch && !batchLoading">
+  <section class="titleWrap">
+    <button mat-stroked-button (click)="navigateToBatches()">
+      <mat-icon>chevron_left</mat-icon>{{ 'BATCH.BACK_TO_CLASSES' | translate }}
+    </button>
+
+    <h2 class="title">{{ 'BATCH.CLASS_DETAILS' | translate }}</h2>
+  </section>
+  <div class="infoIconDetailsText" *ngIf="memberDetails?.isEmailVerified === false">
+    <span><mat-icon color="primary" fontSet="material-icons-outlined">info</mat-icon>
+    <p class="infoText">{{'EMAIL_VERIFY.INFO'|translate}}</p></span>
+    <button *ngIf="!timeLeft" mat-stroked-button (click)="navigateToMyProfile()" tabindex="-1">{{"USER.GO_TO_MY_PROFILE"|
+      translate}}</button>
+    <!-- <span class="timeZone" *ngIf="timeLeft">{{timeLeft}}</span> -->
+  </div>
+
+  <section class="detailsWrap">
+    <h2>{{ batch.title ?? '-' }}</h2>
+    <div class="detailWrap">
+      <div class="calenderSection">
+        <p>
+          <mat-icon fontSet="material-icons-outlined">date_range</mat-icon>
+          <span>
+            <ng-container>{{
+              (batch.startDate | date: 'MMM dd, yyyy') ?? '-'
+              }}</ng-container>
+            <span>{{ 'BATCH.TO' | translate }}</span>
+            <ng-container>{{
+              (batch.endDate | date: 'MMM dd, yyyy') ?? '-'
+              }}</ng-container>
+          </span>
+        </p>
+        <p>
+          <mat-icon fontSet="material-icons-outlined">schedule</mat-icon>
+          <span>
+            <ng-container>{{ (batch.startDate | date: 'HH:mm') ?? '-' }}
+              {{ 'BATCH.TO' | translate }}
+              {{ (batch.endDate | date: 'HH:mm') ?? '-' }}</ng-container>
+            <ng-container *ngIf="
+                batch.recurring && batch.recurringPattern?.frequency === 2
+              ">
+              <app-week-recurrence [specialDays]="batch" />
+            </ng-container>
+          </span>
+        </p>
+        <!-- <p></p> -->
+        <p>
+          <mat-icon fontSet="material-icons-outlined">group</mat-icon>
+          <ng-container *ngIf="batch.eligibilityCriteria && batch.eligibilityCriteria.length>0">
+            <app-eligibility-criteria [eligibilityCriteria]="batch.eligibilityCriteria" />
+          </ng-container>
+          <span *ngIf="!batch.eligibilityCriteria">{{'BATCH.FOR_EVERYONE'| translate}}</span>
+        </p>
+        <p class="datePaymentAdjust">
+          <mat-icon fontSet="material-icons-outlined">event_available</mat-icon><span>{{ batch.classesCount ?? '-' }}
+            <ng-container>{{batch.classesCount===1? ('INVOICE.CLASS' | translate) : ('BATCH.CLASSES' | translate)}}
+            </ng-container>
+          </span>
+        </p>
+      </div>
+
+      <div class="descriptionSection">
+        <h3 class="blockHeading">
+          <ng-container>{{ 'BATCH.BY' | translate }} </ng-container>
+          <ng-container *ngIf="batch.instructor?.displayName">{{
+            batch.instructor?.displayName ?? '-'
+            }}</ng-container>
+        </h3>
+        <p class="sub-heading">
+          <ng-container>{{ batch.description ?? '-' }}</ng-container>
+        </p>
+        <!--location-->
+        <div class="locationBlock">
+          <h4>{{ 'BATCH.LOCATION' | translate }}</h4>
+          <p>
+            <mat-icon fontSet="material-icons-outlined">location_on</mat-icon>
+            <span>{{ batch.location?.locationFullName }}</span>
+            <a *ngIf="googleMapsUrl" [href]="googleMapsUrl" target="_blank">{{ 'BATCH.GET_DIRECTIONS' | translate }}</a>
+          </p>
+        </div>
+        <!--checkout term-->
+        <ng-container *ngIf="!batch.waitList">
+          <div class="checkoutTermWrap">
+            <ng-container *ngIf="batch.plans">
+              <ng-container *ngFor="let plan of batch.plans">
+                <ng-container *ngIf="plan.default">
+                  <button class="customCheckout-btn" mat-raised-button color="primary" (click)="checkout(plan)"
+                    [disabled]="!memberDetails?.isEmailVerified">
+                    <p>
+                      {{ "BATCH.CHECKOUT_WITH" | translate }}
+                      <span *ngIf="plan?.title === tittle; else default">{{ "BATCH.CURRENT_TERM"| translate
+                        }}</span>
+                      <ng-template #default> {{ plan?.title | titlecase }}</ng-template>
+                    </p>
+                    <p>{{ (plan?.finalPrice | currency) ?? '-' }}</p>
+                  </button>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+            <button *ngIf="!!batch.trialAllowedClassesCount && batch.trialAllowedClassesCount > 0" class="booktrail-btn"
+              mat-stroked-button (click)="checkoutToBookTrailClass()" [disabled]="!memberDetails?.isEmailVerified">
+              <p>{{ 'BATCH.BOOK_TRAIL_CLASS' | translate }}</p>
+              <p>{{ 'BATCH.FREE' | translate }}</p>
+            </button>
+          </div>
+          <!--Applicable offers-->
+          <div class="offersWrap" *ngIf="hasApplicableOffers()">
+            <p class="sectionTitle">
+              {{ 'BATCH.APPLICABLE_OFFERS' | translate }}
+            </p>
+            <div class="plansWrap">
+              <div class="offer">
+                <div class="plans" *ngIf="batch.plans">
+                  <ng-container *ngFor="let plan of batch.plans">
+                    <div class="offerPlans" *ngIf="!plan.default">
+                      <div class="sectionOne">
+                        <img src="{{sellIconImg}}" alt="selliconimage" />
+                        <p class="planTitle">{{ plan?.title | uppercase }}</p>
+                      </div>
+                      <div class="sectionTwo">
+                        <div>
+                          <span class="className">{{ batch.title }}</span>
+                          <ng-container *ngFor="let applicableBatch of plan.applicableBatches">
+                            <mat-icon>add</mat-icon>
+                            <span class="className">{{
+                              applicableBatch?.title
+                              }}</span>
+                          </ng-container>
+                          <span>&nbsp;&#64;&nbsp;</span>
+                          <span class="totalPrice">{{
+                            plan?.basePrice | currency
+                            }}</span>
+                          <span class="discountPrice className">{{
+                            plan?.finalPrice | currency
+                            }}</span>
+                        </div>
+                      </div>
+                      <a class="checkout-btn"
+                        (click)="!memberDetails?.isEmailVerified? $event.stopPropagation() :checkout(plan)"
+                        [ngClass]="{'disabled-link': !memberDetails?.isEmailVerified}">{{
+                        "BATCH.ADD_TO_CHECKOUT" | translate
+                        }}</a>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+        <div class="waitlistWrap">
+          <!-- in below line i have to remove ! -->
+          <ng-container *ngIf="batch.waitList">
+            <p class="batchFee">{{batch.batchFee | currency}}</p>
+            <div class="btnListWrapper">
+              <button 
+              color="primary"
+              [ngClass]="{'customCheckout-btn': true, 'customDisable-btn': !memberDetails?.isEmailVerified}"
+              [disabled]="!memberDetails?.isEmailVerified" mat-stroked-button 
+                (click)="navigateSelection()">{{"BATCH.WAIT_LIST_BTN" |
+                translate}}</button>
+              <button *ngIf="!!batch.trialAllowedClassesCount && batch.trialAllowedClassesCount > 0"
+                class="booktrail-btn" mat-stroked-button (click)="checkoutToBookTrailClass()"
+                [disabled]="!memberDetails?.isEmailVerified">
+                {{ 'BATCH.BOOK_TRAIL_CLASS' | translate }}
+                <span>&lpar;{{ 'BATCH.FREE' | translate }}&rpar;</span>
+              </button>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="responsiveDetailWrap" *ngIf="size === screenSize.mobile"   [ngClass]="{'dynamicHeight': !memberDetails?.isEmailVerified}">
+    <div class="backWrap">
+      <button mat-stroked-button (click)="navigateToBatches()">
+        <mat-icon>chevron_left</mat-icon>{{ 'GLOBAL.BACK' | translate }}
+      </button>
+    </div>
+    <div class="cardBlock">
+      <h2>{{ batch.title ?? '-' }}</h2>
+      <h3 class="sub-heading">
+        <ng-container>{{ 'BATCH.BY' | translate }} </ng-container>
+        <ng-container *ngIf="batch.instructor?.displayName">{{
+          batch.instructor?.displayName ?? '-'
+          }}</ng-container>
+      </h3>
+      <p class="desc">
+        <ng-container>{{ batch.description ?? '-' }}</ng-container>
+      </p>
+      <div class="pricewrap">
+        <ng-container *ngIf="!batch.waitList">
+          <ng-container *ngIf="batch.plans">
+            <ng-container *ngFor="let plan of batch.plans">
+              <ng-container *ngIf="plan.default">
+                {{ (plan?.finalPrice | currency) ?? '-' }}
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </div>
+
+      <div class="flexSection">
+        <p>
+          <mat-icon fontSet="material-icons-outlined">date_range</mat-icon>
+          <span *ngIf="!batch.recurring">
+            <ng-container>{{
+              (batch.startDate | date: 'MMM dd, yyyy') ?? '-'
+              }}</ng-container>
+            <span>&nbsp;{{ 'BATCH.TO' | translate }}&nbsp;</span>
+            <ng-container>{{
+              (batch.endDate | date: 'MMM dd, yyyy') ?? '-'
+              }}</ng-container>
+          </span>
+          <span *ngIf="batch.recurring">
+            <ng-container>{{
+              (batch.recurringPattern?.startDate | date: 'MMM dd, yyyy') ?? '-'
+              }}</ng-container>
+            <span>&nbsp;{{ 'BATCH.TO' | translate }}&nbsp;</span>
+            <ng-container>{{
+              (batch.recurringPattern?.endDate | date: 'MMM dd, yyyy') ?? '-'
+              }}</ng-container>
+          </span>
+        </p>
+        <p>
+          <mat-icon fontSet="material-icons-outlined">schedule</mat-icon>
+
+          <span>
+            <ng-container *ngIf="batch.startDate">{{
+              batch.startDate | date: 'hh:mm'
+              }}</ng-container>
+            <span>&nbsp;{{ 'BATCH.TO' | translate }}&nbsp;</span>
+            <ng-container *ngIf="batch.endDate">{{
+              batch.endDate | date: 'hh:mm'
+              }}</ng-container>
+            <ng-container *ngIf="
+                batch.recurring && batch.recurringPattern?.frequency === 2
+              ">
+
+              <app-week-recurrence [specialDays]="batch" />
+            </ng-container>
+          </span>
+        </p>
+        <p>
+          <mat-icon fontSet="material-icons-outlined">group</mat-icon>
+          <app-eligibility-criteria [eligibilityCriteria]="batch.eligibilityCriteria" />
+          <span *ngIf="!batch.eligibilityCriteria">{{'BATCH.FOR_EVERYONE'| translate}}</span>
+        </p>
+        <p>
+          <mat-icon fontSet="material-icons-outlined">event_available</mat-icon>
+          <span>{{ batch.classesCount ?? '-' }}
+            <ng-container *ngIf="batch.classesCount">
+              {{ 'BATCH.CLASSES' | translate }}
+            </ng-container>
+          </span>
+        </p>
+        <p>
+          <mat-icon fontSet="material-icons-outlined">location_on</mat-icon>
+          <span>{{ batch.location?.locationFullName }}</span>
+        </p>
+      </div>
+      <div class="mapBlock" *ngIf="googleMapsUrl">
+        <button (click)="getDirection()" mat-stroked-button color="primary">
+          {{ 'BATCH.GET_DIRECTIONS' | translate }}
+        </button>
+      </div>
+      <ng-container *ngIf="!batch.waitList">
+        <div class="responsiveOffersWrap">
+          <ng-container *ngIf="hasApplicableOffers()">
+            <div class="sectionHeader">
+              {{ 'BATCH.APPLICABLE_OFFERS' | translate }}
+            </div>
+
+            <!-- <ng-container *ngIf="!batch.waitList"> -->
+            <ng-container>
+              <ng-container class="" *ngIf="batch.plans">
+                <ng-container *ngFor="let plan of batch.plans; let i = index">
+                  <ng-container *ngIf="!plan.default">
+                    <mat-accordion multi class="offersAccordian">
+                      <mat-expansion-panel (opened)="onPanelOpened(i)" (closed)="onPanelClosed(i)">
+                        <mat-expansion-panel-header>
+                          <mat-panel-title class="customPanelHeader">
+                            <div class="partOne">
+                              <img src="{{sellIconImg}}" alt="selliconimage" />
+                              <span class="planTitle">{{
+                                plan?.title | uppercase
+                                }}</span>
+                            </div>
+
+                            <p *ngIf="!isPanelOpen[i]" class="partTwo">
+                              <span class="totalPrice">{{
+                                plan?.basePrice | currency
+                                }}</span>
+                              <span class="discountPrice">{{
+                                plan?.finalPrice | currency
+                                }}</span>
+                            </p>
+                          </mat-panel-title>
+                          <!-- <mat-panel-description>
+                          
+                          </mat-panel-description> -->
+                        </mat-expansion-panel-header>
+                        <div class="contentSection">
+                          <ul>
+                            <li>{{ batch.title }}</li>
+                            <li>
+                              <ng-container *ngFor="
+                                let applicableBatch of plan.applicableBatches
+                              ">
+                                {{ applicableBatch?.title }}
+                              </ng-container>
+                            </li>
+                          </ul>
+                          <div class="priceWrap">
+                            <span class="totalPrice">{{
+                              plan?.basePrice | currency
+                              }}</span>
+                            <span class="discountPrice">{{
+                              plan?.finalPrice | currency
+                              }}</span>
+                          </div>
+                          <div class="checkout-btn-wrap">
+                            <a (click)="checkout(plan)">{{"BATCH.ADD_TO_CHECKOUT" | translate }}</a>
+                          </div>
+                        </div>
+
+                      </mat-expansion-panel>
+                    </mat-accordion>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+          <!-- </ng-container> -->
+          <div class="checkout-Wrap">
+            <ng-container *ngIf="!batch.waitList">
+              <ng-container *ngIf="batch.plans">
+                <ng-container *ngFor="let plan of batch.plans">
+                  <ng-container *ngIf="plan.default">
+                    <button class="customCheckout-btn" mat-raised-button color="primary" (click)="checkout(plan)"
+                      [disabled]="!memberDetails?.isEmailVerified">
+                      {{ "BATCH.CHECKOUT_WITH" | translate }}
+                      <span *ngIf="plan?.title === tittle; else default">{{ "BATCH.CURRENT_TERM"| translate }}</span>
+                      <ng-template #default> {{ plan?.title | titlecase }}</ng-template>
+
+
+
+                      {{ (plan?.finalPrice | currency) ?? "-" }}
+                    </button>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+              <button *ngIf="!!batch.trialAllowedClassesCount && batch.trialAllowedClassesCount > 0"
+                class="booktrail-btn" mat-stroked-button (click)="checkoutToBookTrailClass()"
+                [disabled]="!memberDetails?.isEmailVerified">
+                {{ 'BATCH.BOOK_TRAIL_CLASS' | translate }}
+                <span>&lpar;{{ 'BATCH.FREE' | translate }}&rpar;</span>
+              </button>
+            </ng-container>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+    <div class="wailtList-Wrap">
+      <button mat-raised-button color="primary" class="proceed-btn" [disabled]="!memberDetails?.isEmailVerified"
+        *ngIf="batch.waitList  " (click)="navigateSelection()">
+        {{ 'BATCH.WAIT_LIST_BTN' | translate }}
+      </button>
+      <button *ngIf="batch.waitList && !!batch.trialAllowedClassesCount && batch.trialAllowedClassesCount > 0"
+        class="booktrail-btn" mat-stroked-button (click)="checkoutToBookTrailClass()"
+        [disabled]="!memberDetails?.isEmailVerified">
+        {{ 'BATCH.BOOK_TRAIL_CLASS' | translate }}
+        <span>&lpar;{{ 'BATCH.FREE' | translate }}&rpar;</span>
+      </button>
+    </div>
+  </section>
+</section>
+<div *ngIf="batchLoading" class="pageLoader">
+  <div class="lds-dual-ring"></div>
+</div>
+<div *ngIf="showError">
+  <p>{{ errorMessage }}</p>
+</div>

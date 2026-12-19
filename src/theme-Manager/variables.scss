@@ -1,0 +1,109 @@
+:root {
+  --color1: #ffffff;
+  --color2: #000000;
+  --color4: #c2c2c2;
+  --color5: #f5f5f5;
+  --color6: #7b7b7b;
+  --color7: #3b3b3b;
+  --color8: #202124;
+  --color9: #606060;
+  --color10: #545454;
+  --color11: #b2b2b2;
+  --color12: #707070;
+  --color13: #e1e1e1;
+  --color14: #e8e8e8;
+  --color16: #9a9a9a;
+  --color17: #8f8f8f;
+  --color18: #fffaf2;
+  --color19: #4a4a4a;
+  --color20: #d5d5d5;
+  --color21: #e4cb9e;
+  --color22: #f8f8f8;
+  --color23: #707070b3;
+  --color24: #fffffc;
+  --color25: #ffe0a8;
+  --color26: #fffff8;
+  --color27: #ffb350;
+  --color28: #aaaaaa;
+  --color29: #090909;
+  --color30: #d98515;
+
+  --scrolltrack: #f0f0f0;
+  --scrollthumb: #888888;
+  --scrollhover: #555555;
+  --greenBackground: #e4ffd9;
+  --greenText: #08951f;
+  --blueText: #0665d5;
+  --blueBackground: #dff1ff;
+  --redBackground: #ffeeee;
+  --redText: #ff3636;
+  --orangeBackground: #ffedd9;
+  --orangeText: #ff6600;
+  --grayBackground: #ebebeb;
+  --saffranBackground: #fff1e1;
+  --saffranText: #d87300;
+  --overlay: rgba(0, 0, 0, 0.3);
+  --custom-border: rgba(255, 165, 0, 0.5);
+  --headerShadow: 0px 3px 12px #00000029;
+  --actionwrapShadow: 2px 3px 12px #00000029;
+  --headerHeight: 86px;
+  --emailboxshadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  --dashboard-shadow: 0px 3px 6px #00000029;
+  --notificationFooter: 0px -3px 2px #0000000f;
+  --rewardbox: 0px 3px 6px #0000001a;
+  --popupFooterShadow: 0px -1px 6px #00000029;
+
+  /* ====================== Status Chips Colors  ============================= */
+  --chipGreenBackground: #eaf6ed;
+  --chipGreenText: #166c3b;
+  --chipGreenBorder: #d3efda;
+
+  --chipRedBackground: #fff0ee;
+  --chipRedText: #bb032a;
+  --chipRedBorder: #ffe1de;
+
+  --chipBlueBackground: #eff4fe;
+  --chipBlueText: #175bcc;
+  --chipBlueBorder: #dee9fe;
+
+  --chipYellowBackground: #fdf2dc;
+  --chipYellowText: #845201;
+  --chipYellowBorder: #fbe5b6;
+
+  --chipGrayBackground: #f3f3f3;
+  --chipGrayText: #5e5e5e;
+  --chipGrayBorder: #e8e8e8;
+
+  --chipOrangeBackground: #fff0e9;
+  --chipOrangeText: #a33b04;
+  --chipOrangeBorder: #fee2d4;
+
+  --chipDisabledGrayBackground: #f3f3f3;
+  --chipDisabledGrayText: #bbbbbb;
+  --chipDisabledGrayBorder: #f3f3f3;
+
+  // define cutom boxshadows
+  --shadow1: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  --shadow2: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  --shadow3: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+  --shadow4: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  --shadow5: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
+    rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+
+  // custom fonts
+  --custom-font: 'DM Sans', sans-serif;
+}
+
+/* root end*/
+
+/* sass variables,arrays section */
+
+$font-weights: 100 300 400 500 700 900;
+$font-sizes: 14px 16px 24px 20px 32px 30px 18px 12px 40px 26px 17px 15px;
+$mobile_screen: 540px;
+$tab_screen: 1024px;
+$radius: 4px, 8px, 16px, 32px;
+$shake-distance: 10px;
+$shake-duration: 0.5s;
+
+/* sass variables arrays section End*/

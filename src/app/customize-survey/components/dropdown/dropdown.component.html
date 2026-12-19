@@ -1,0 +1,40 @@
+<div id="surveyDropdown">
+    <label *ngIf="!noLabel" for="{{labelKey}}" class="stateLabel">{{ ('ONBOARDING.' + labelKey) | translate }}</label>
+    <div class="customDropDown">
+        <form *ngIf="form && controlName" [formGroup]="form">
+            <mat-form-field color="primary" appearance="outline">
+                <input type="text" placeholder="Select..." aria-label="Number" matInput [formControlName]="controlName"
+                    [matAutocomplete]="auto" (change)="detectChanges()" (blur)="onInputBlur()">
+                    <mat-icon suffix class="customSuffixArrow">arrow_drop_down</mat-icon>
+                <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" class="guardiansAutoCompletePanle">
+                    <div *ngIf="options.length && addMember" class="externalGuardianAddOption" (click)="getAdminPermission()"><mat-icon fontSet="material-icons-outlined">add</mat-icon>{{'ENROLL.ADD_Guardian' | translate }}</div>
+                    <mat-option [class.active]="option === control.value" class="GuardianOptionsListWrap"
+                        *ngFor="let option of filteredOptions | async" [value]="option">
+                        {{option[selectValue]}}
+                    </mat-option>
+                    <mat-option *ngIf="!options.length" class="externalGuardianAddOption" (click)="getAdminPermission()"><mat-icon fontSet="material-icons-outlined">add</mat-icon>{{'ENROLL.ADD_Guardian' | translate }}</mat-option>
+                </mat-autocomplete>
+            </mat-form-field>
+        </form>
+        <mat-form-field *ngIf="!form || !controlName" color="primary" appearance="outline">
+            <input type="text" placeholder="Select..." aria-label="Number" matInput [matAutocomplete]="auto">
+            <mat-icon suffix class="customSuffixArrow">arrow_drop_down</mat-icon>
+            <mat-autocomplete #auto="matAutocomplete">
+                <mat-option *ngFor="let option of filteredOptions | async" [value]="option[selectKey]">
+                    {{option[selectValue]}}
+                </mat-option>
+            </mat-autocomplete>
+        </mat-form-field>
+    </div>
+    <ng-container *ngIf="controlName && form">  
+        <ng-container *ngFor="let formError of formErrors">
+            <div class="customerror "
+                *ngIf="form.get(controlName)?.touched && form.get(controlName)?.hasError(formError.errorKey)">
+                {{ formError.errorKey === 'required' ? getRequiredMsg() : '' }}
+                {{ formError.errorKey !== 'required' ? (('ONBOARDING.' + formError.errorTextKey) | translate) : ''
+                }}
+                {{formError.errorKey === 'invalidOption' ? (('ONBOARDING.' + formError.errorKey) | translate) : ""}}
+            </div>
+        </ng-container>
+    </ng-container>
+</div>

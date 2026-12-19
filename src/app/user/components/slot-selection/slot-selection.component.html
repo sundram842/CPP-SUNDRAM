@@ -1,0 +1,46 @@
+<section class='studentSelectionWrap' *ngIf="!slotsLoader">
+<section class='titleWrap'  *ngIf="!isSmallScreen">
+    <button mat-stroked-button (click)="navigateToSelection()" class="backBTN"> 
+        <mat-icon>chevron_left</mat-icon>{{'GLOBAL.BACK' | translate}}</button>
+    <h2 class='title timeSlotPageHeading'>{{'TRAILCLASS.TIME_SLOT' | translate}}</h2>
+    <div class="tempElement"></div>
+</section>
+<ng-container *ngIf="isSmallScreen">
+    <div class="infoIconDetailsText" *ngIf="(batchSlots?.length ?? 0) >= 1">
+        <mat-icon color="primary" fontSet="material-icons-outlined">info</mat-icon>
+        <p class="infoText">{{'TRAILCLASS.INFO_TEXT'|translate}}</p>
+    </div>
+</ng-container>
+<section class="contentPart">
+    <section class="scheduleWraper timeSlotShedular">For {{studentDetail?.displayName ?? '-'}} {{'TRAILCLASS.TRIAL_CLASS'|translate}} "{{ batch?.title ?? "-" }}"
+        <!-- (<ng-container *ngIf="batch?.startDate">{{
+            (batch?.startDate | date : "hh:mm") ?? "-"
+            }}</ng-container>
+        <span>&nbsp;{{ "BATCH.TO" | translate }}&nbsp;</span>
+        <ng-container *ngIf="batch?.endDate">{{
+            (batch?.endDate | date : "hh:mm") ?? "-"
+            }}</ng-container>)" -->
+    </section>
+    <ng-container *ngIf="!isSmallScreen">
+        <div class="infoIconDetailsText" *ngIf="(batchSlots?.length ?? 0) >= 1">
+            <mat-icon color="primary" fontSet="material-icons-outlined">info</mat-icon>
+            <p class="infoText">{{'TRAILCLASS.INFO_TEXT'|translate}}</p>
+          </div>
+    </ng-container>
+        <section class="timeSlotCardWrapper" >
+            <div *ngFor="let slots of batchSlots">
+                <app-slot-selection-card *ngIf="batchSlots" [batchSlotsTimeAndDate]="slots" [batchSlotId]="latestBatchId" (selectedId)="getSlotId($event)"/>
+            </div>
+        </section>
+    <section class="book-trial-btn">
+        <button mat-raised-button color="primary" [disabled]="!latestBatchId" (click)="navigateToTrialDetails()">
+          {{"TRAILCLASS.BUTTON"|translate}}
+        </button>
+        <button mat-stroked-button (click)="navigateToSelection()" class="back-BTN" *ngIf="isTabScreen">
+            {{'GLOBAL.BACK' | translate}}</button>
+    </section>
+</section>
+</section>
+<div *ngIf="slotsLoader" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>

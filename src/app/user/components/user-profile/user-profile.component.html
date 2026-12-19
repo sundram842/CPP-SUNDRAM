@@ -1,0 +1,82 @@
+<section class='profileWraper' *ngIf="!showError">
+    <section class='titleWrap'>
+        <h2 class='title'>{{"USER.MY_PROFILE"| translate}}</h2>
+        <button mat-stroked-button class="profile-back-btn"
+            (click)="navigateBack()"><mat-icon>chevron_left</mat-icon>Back</button>
+    </section>
+    <section class="profileContentWrap">
+        <div class="profile">
+            <div class="partOne">
+                <h1>{{ user?.firstName?.[0] | uppercase
+                    }}{{ user?.lastName?.[0] | uppercase }}</h1>
+                <div class="details">
+                    <p>
+                        <span class='name' [ngClass]="{'email': isLongText(user?.firstName + ' ' + user?.lastName)}"
+                        *ngIf="user?.firstName && user?.lastName">{{user?.firstName | titlecase}} {{user?.lastName | titlecase}}</span>
+                        <span (click)="editMemberPopup()">
+                            <mat-icon class="editIcon">edit</mat-icon>
+                        </span>
+                    </p>
+                    <ng-container>
+                        <div class='email-sub'>
+                            <mat-icon fontSet="material-icons-outlined"
+                                *ngIf="!user?.isEmailVerified">warning_amber</mat-icon>
+                            <!-- <span class="email">{{ user?.email ?? '-' }}</span> -->
+                            <span [ngClass]="{'email': isLongText(user && user.email)}"
+                                *ngIf="user && user.email">{{user?.email ??"-"}}</span>
+                            <ng-container *ngIf="user?.isEmailVerified">
+                                <mat-icon class="checkCircle"
+                                    fontSet="material-icons-outlined">check_circle</mat-icon><span
+                                    class="verifiedText">{{'USER.VERIFIED' | translate}}</span>
+                            </ng-container>
+                            <a class="verify" *ngIf="!timeLeft && !user?.isEmailVerified" (click)="verifyEmail()">
+                                {{"USER.VERIFY"| translate}}
+                            </a><span class="timeZone" *ngIf=" !user?.isEmailVerified && timeLeft ">{{timeLeft}}</span>
+                        </div>
+                    </ng-container>
+                    <a class='changePWD' (click)="changePassword()">{{ 'USER.CHANGE_PASSWORD' | translate }}</a>
+                </div>
+            </div>
+            <div class="partTwo">
+                <button mat-stroked-button color="primary" class="invite-btn" (click)="inviteMember()"
+                    *ngIf="isShowReferral"><mat-icon>link</mat-icon>{{ 'USER.INVITE' | translate }}</button>
+
+                <button mat-stroked-button color="secondary" class="resp-Edit-btn" (click)="editMemberPopup()">
+                    <mat-icon>edit</mat-icon>{{"USER.EDIT"| translate}}
+                </button>
+                <button class="moreIcon" mat-icon-button (click)="changePasswordSec()">
+                    <mat-icon>more_horiz</mat-icon>
+                </button>
+            </div>
+        </div>
+        <div class="tablistWraper">
+            <mat-tab-group mat-stretch-tabs="false" mat-align-tabs="start" (selectedTabChange)="onTabChange($event)">
+                <mat-tab label="Details">
+                    <div *ngIf="user && user?.id" class='detailsTab'>
+                        <app-member-basic-details [detailContext]="detailContext" [impersonationId]="user.id"
+                            [selectedTab]="selectedTab" />
+                    </div>
+                </mat-tab>
+                <mat-tab label="Members">
+                    <div class="membersList">
+                        <app-members-list [memberContext]="memberContext" (dataToUserProfile)="receivedData($event)"
+                            [selectedTab]="selectedTab" [memberAdded]="memberAdded" />
+                        <button (click)="openAddMemberDialog()" mat-fab color="primary" class='add-btn'>
+
+                            <!--Need to add component selector for member list-->
+                            <mat-icon>add</mat-icon>
+                        </button>
+                    </div>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+        <!-- <app-change-password></app-change-password> -->
+
+    </section>
+</section>
+<div *ngIf="userLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>
+<div *ngIf="showError">
+    <p>{{ errorMessage }}</p>
+</div>

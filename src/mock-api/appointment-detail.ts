@@ -1,0 +1,37 @@
+export const appointmentDetail = {
+  data: {
+    id: 1,
+    title: 'BollyWood on Sunday',
+    // "from": "2024-01-12T03:00:000",
+    from: '2023-08-03T19:31:24.611Z',
+    to: '2024-01-12T03:30:000',
+    status: 'pending',
+    source: 'trail',
+    reason: 'Cancelled by Instructor because of weather conditions',
+    for: {
+      id: '31e42e70-82fe-481a-964f-64f0d3fd989b',
+      firstName: 'Prudhvi',
+      displayName: 'Prudhvi Varma',
+      lastName: 'Varma',
+    },
+    instructor: {
+      id: '31e42e70-82fe-481a-964f-64f0d3fd989b',
+      firstName: 'Revanth',
+      displayName: 'Revanth Kammula',
+      lastName: 'Kammula',
+    },
+    location: {
+      id: 1234,
+      displayName: 'Example Location',
+      streetNumber: 456,
+      streetName: 'Main Street',
+      city: 'Example City',
+      stateCode: 'CA',
+      state: 'California',
+      slug: 'CA-US',
+      postalCode: '12345',
+      countryCode: 'US',
+      country: 'United States',
+    },
+  },
+};

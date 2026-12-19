@@ -1,0 +1,7 @@
+<app-survey-dropdown *ngIf="membersLoaded" (updateList)="getupdatedMembersList()"  [noLabel]="true" [options]="filteredOptions" [selectKey]="selectKey" [selectValue]="selectValue"
+    [labelKey]="labelKey" [form]="form" [controlName]="controlName" [formErrors]="formErrors"
+    [changeDetectorRef]="changeDetectorRef" [addMember]="true"/>
+
+    <div *ngIf="!membersLoaded" class="pageLoader">
+        <div class="lds-dual-ring"></div>
+      </div>

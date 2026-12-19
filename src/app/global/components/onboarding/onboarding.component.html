@@ -1,0 +1,13 @@
+<section class="onBoardingSection">
+    <section class="surveyWraper">
+        <div *ngIf="onBoardingLoader" class="pageLoader">
+            <div class="lds-dual-ring"></div>
+          </div>
+        <survey [model]="model" id="surveyContainer"></survey>
+    </section>
+    <section class="imageWraper" [style.background-image]="'url(' + stepImages[((currentIndex + 1) % stepImages.length) - 1] + ')'" *ngIf="!isSmallScreen">
+    </section>
+</section>
+<div *ngIf="loader" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>

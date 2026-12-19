@@ -1,0 +1,30 @@
+<div *ngIf="slotDetailLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+  </div>
+<section class="trailClassDetailsWrap">
+    <div class="iconWrap"><mat-icon fontSet="material-icons-outlined">check_circle</mat-icon></div>
+    <h1>{{"TRAILCLASS.TRAIL.JOINED.TITILE"|translate}}</h1>
+    <div class="classDetailsSection">
+        <div class="classWrap">
+            <p class="sectionHeader">{{"TRAILCLASS.STATUS"|translate}}</p>
+            <div class="contentSection">{{batch?.batchDetails?.title}}</div>
+        </div>
+        <div class="dateWrap">
+            <p class="sectionHeader">{{"TRAILCLASS.DATE_TIME"|translate}}</p>
+            <div class="contentSection">{{ batch?.classDetails?.startDate| date: 'MMM d, yyyy' }} | {{
+                batch?.classDetails?.startDate | date: 'HH:mm' }} - {{ batch?.classDetails?.endDate | date: 'HH:mm' }}
+            </div>
+        </div>
+        <div class="nameWrap">
+            <p class="sectionHeader">{{"TRAILCLASS.STUDENT"|translate}}</p>
+            <div class="contentSection">{{batch?.studentDetails?.displayName}}</div>
+        </div>
+    </div>
+    <div class="disclaimerSection">
+        <p>{{"TRAILCLASS.DESCRIPTION"|translate}}</p>
+        <p><span>NOTE:&nbsp;</span>{{"TRAILCLASS.NOTE"|translate}}</p>
+    </div>
+    <div class="actionWrap">
+        <button mat-raised-button color="primary" (click)="navigateToDashboard()">{{"TRAILCLASS.OK_BUTTON"|translate}}</button>
+    </div>
+</section>

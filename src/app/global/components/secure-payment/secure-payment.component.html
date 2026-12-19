@@ -1,0 +1,33 @@
+<ng-container>
+  <section class="paywithcardDeatils">
+    <form (submit)="handleForm($event)">
+      <h2 class="cardHeading" *ngIf="!loading && !hasError">{{"PAYMENT.PAY_WITH_CARD" | translate}}</h2>
+      <div #cardElement>
+        <!-- A Stripe Element will be inserted here. -->
+      </div>
+
+
+      <!-- Used to display Element errors. -->
+      <ng-container *ngIf="!loading">
+        <p class="customErrorWrap">{{ cardErrors }}</p>
+        <div class="respBottomBtns" *ngIf="!hasError">
+          <button [disabled]="paymentInProgress" class="paymentBtn" color="primary" mat-raised-button>
+            {{"PAYMENT.PAY" | translate}}
+            <span>{{cart?.priceBreakUp?.totalPrice | currency}}</span>
+            <mat-icon>lock</mat-icon>
+            <span>
+              <!-- {{cart?.total | currency:'USD'}} -->
+            </span></button>
+          <button type="button" [disabled]="paymentInProgress" class="cancelPaymentBtn" mat-button
+            (click)="cancelPayment()">
+            {{"PAYMENT.CANCEL_PAYMENT" | translate}}
+          </button>
+        </div>
+      </ng-container>
+    </form>
+  </section>
+</ng-container>
+
+<div *ngIf="loading" class="pageLoader">
+  <div class="lds-dual-ring"></div>
+</div>

@@ -1,0 +1,113 @@
+<div *ngIf="appointmentLoading" class="pageLoader">
+  <div class="lds-dual-ring"></div>
+</div>
+<ng-container *ngIf="!appointmentLoading">
+  <h2 mat-dialog-title> {{"APPOINTMENTS.APPOINTMENT_DETAILS"|translate}} <a [mat-dialog-close]><em></em><em></em></a>
+  </h2>
+
+  <div *ngIf="appointmentData?.id">
+    <mat-dialog-content>
+      <p class="sectionHeader"> {{"APPOINTMENTS.CLASS_DETAILS"|translate}}</p>
+      <section class='appoinmentSection'>
+        <div class='appointmentDetails'>
+          <div class='labels'>
+            <p>{{"APPOINTMENTS.CLASS"|translate}}</p>
+          </div>
+          <div class="contentPart">
+            <p>{{appointmentData.title}}</p>
+          </div>
+        </div>
+        <div class='appointmentDetails' *ngIf="appointmentData.status === appointmentPaymentStatus.CANCELLED">
+          <div class='labels'>
+            <p>{{"APPOINTMENTS.STATUS"|translate}}</p>
+          </div>
+          <div class="contentPart">
+            <p *ngIf="appointmentData.status"> <span class='statusBlock'><span
+                  class='s-redChip'>{{appointmentData.status}}</span>
+                <!-- <span class='reason'>{{appointmentData?.reason}}</span> -->
+              </span></p>
+          </div>
+        </div>
+
+        <!-- <div *ngIf="appointmentData?.source===appointmentSource.TRIAL" class='appointmentDetails'>
+        <div class='labels'>
+          <p>{{"APPOINTMENTS.SOURCE"|translate}}</p>
+        </div>
+        <div class="contentPart">
+          <p> {{appointmentData?.source}}</p>
+        </div>
+      </div> -->
+
+        <div class='appointmentDetails'>
+          <div class='labels'>
+            <p>{{"APPOINTMENTS.FOR"|translate}}</p>
+          </div>
+          <div class="contentPart">
+            <p>{{appointmentData.for.displayName}}</p>
+          </div>
+        </div>
+        <div class='appointmentDetails'>
+          <div class='labels'>
+            <p>{{"APPOINTMENTS.WITH"|translate}}</p>
+          </div>
+          <div class="contentPart">
+            <p>{{appointmentData.instructor.displayName}}</p>
+          </div>
+        </div>
+        <div class='appointmentDetails'>
+          <div class='labels'>
+            <p>{{"APPOINTMENTS.WHEN"|translate}}</p>
+          </div>
+          <div class="contentPart">
+            <p>{{ appointmentData.from | date:'EEE, MMM d, yyyy @ h:mm a'}}</p>
+          </div>
+        </div>
+        <div class='appointmentDetails'>
+          <div class='labels'>
+            <p>{{"APPOINTMENTS.WHERE"|translate}}</p>
+          </div>
+          <div class="contentPart">
+            <p>{{appointmentData.location.displayName}}, {{appointmentData.location.streetNumber}}
+              {{appointmentData.location.streetName}}, {{appointmentData.location.city}},
+              {{appointmentData.location.stateCode}}, {{appointmentData.location.postalCode}}</p>
+            <!-- <div class="mapWrap">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3036.592505465373!2d-74.53066402444911!3d40.440021254222124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c3c30714aa503b%3A0x6d0da2755bbaf764!2sRudra%20Dance%20Academy%20-%20Bollywood%2C%20Hip-Hop%2C%20Indian%20Semi-Classical%2C%20Folk%20Dance%20School!5e0!3m2!1sen!2sin!4v1699440328198!5m2!1sen!2sin"  style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a onclick="">{{"APPOINTMENTS.GET_DIRECTIONS"|translate}}</a>
+        </div> -->
+          </div>
+        </div>
+        <div class='appointmentDetails'>
+          <div class='labels'>
+            <p>{{"APPOINTMENTS.SOURCE"|translate}}</p>
+          </div>
+          <div>
+            <p class="m-yellowChip" *ngIf="appointmentData?.source===appointmentSource.TRIAL">{{appointmentData.source |
+              titlecase}} {{"APPOINTMENTS.CLASS"|translate}}</p>
+            <p class="m-greenChip" *ngIf="appointmentData?.source!==appointmentSource.TRIAL">{{appointmentData.source |
+              titlecase}}</p>
+          </div>
+        </div>
+
+
+      </section>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end" class="customActionBlock">
+      <button mat-button color='' [autofocus]="false">{{"APPOINTMENTS.GET_HELP"|translate}}</button>
+      <!-- <button mat-raised-button color="primary" class="paynow-btn">Pay now</button> -->
+      <!-- <button mat-button class="" color='secondary' autofocus="false">Cancle Appointment</button> -->
+      <ng-container *ngIf="appointmentData?.source===appointmentSource.TRIAL  && (batch?.classesCount ?? 0) >0">
+        <button *ngIf="!appointmentData.waitList" mat-raised-button color='primary' [autofocus]="false"
+          (click)="toPaidClass(appointmentData.for.displayName)">{{"APPOINTMENTS.PROCEED_TO_CHECKOUT"|translate}}</button>
+
+
+      </ng-container>
+
+    </mat-dialog-actions>
+  </div>
+
+
+  <div *ngIf="!appointmentData?.id && !appointmentLoading" class='no-appointment'>
+
+    <p>{{"APPOINTMENT_DETAIL_ERROR_MSGS.NO_APPOINTMENTS_AVAILABLE" | translate}}</p>
+  </div>
+</ng-container>

@@ -1,0 +1,30 @@
+<div *ngIf="cartLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>
+<ng-container *ngIf="summary">
+    <div class="sectionHeader">
+        <h3>{{"CHECKOUT.SUMMARY" | translate}}</h3>
+    </div>
+    <div class="summarydetails">
+        <p><span>{{"CHECKOUT.SUB_TOTAL" | translate}}</span>
+            <span class='price'>{{(summary.subTotal | currency) ?? '-'}}</span>                                           
+        </p>
+        <p *ngIf="summary.discountAmount"><span>{{"CHECKOUT.DISCOUNT" | translate}}</span><span>{{(summary.discountAmount | currency) ?? '-'}}</span></p>
+        <p *ngIf="summary.taxAmount"><span>{{"CHECKOUT.TAXES" | translate}}</span><span>{{(summary.taxAmount | currency) ?? '-'}}</span></p>
+        <p *ngIf="summary.usedRewardPoints"><span>{{"CHECKOUT.USED_CREDIT_POINTS" | translate}}</span><span>{{summary.usedRewardPoints  ?? '-'}} {{"CHECKOUT.POINTS" | translate}}</span></p>
+    </div>
+
+    <div *ngIf="singlePointValue && usableCreditPoints" class='rewardWrap'>
+        <div><mat-slide-toggle  (change)="onToggleChange($event)">
+        </mat-slide-toggle></div>
+        <div class="rewardCoins">
+        <p class="rewardBal">{{'CHECKOUT.USE_REWARD_BALANCE' | translate}}</p>
+        <p class="rewardPoints">{{usableCreditPoints}} {{'CHECKOUT.COINS' | translate}} = {{(totalReward | currency) ?? '-'}}</p>
+        </div>
+    </div>
+    
+    <div class="totalAmountWrap">
+        <!-- <p><span>{{"CHECKOUT.TOTAL" | translate}}</span><span>{{(summary.totalPrice | currency) ?? '-'}}</span></p> -->
+        <p><span>{{"CHECKOUT.TOTAL" | translate}}</span><span>{{(updatedValue | currency) ?? '-'}}</span></p>
+    </div>
+</ng-container>

@@ -1,0 +1,6 @@
+<p *ngIf="specialDays?.recurring" class="everyWeekDetails">{{"BATCH.EVERY" | translate }} {{ specialDays?.recurringPattern?.repeatEvery === 1 ?
+    '' : specialDays?.recurringPattern?.repeatEvery }} {{getDay() ?? '-'}}</p>
+<p *ngIf="specialDays?.recurringPattern?.showWeekRecurrence" class="specialDaysWrap" style="margin-bottom: 0; gap: 3px;">
+    <span *ngFor="let day of daysOfWeek" class="customBlock" [ngClass]="getColorForDay(day)">
+        {{ day.charAt(0)}}</span>
+</p>

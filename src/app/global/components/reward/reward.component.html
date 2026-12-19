@@ -1,0 +1,5 @@
+<div *ngIf="rewardsLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+  </div>
+<p>{{'GLOBAL.AVAILABLE_REWARDS' | translate}}</p>
+<p>{{memberReward?.creditPoints ?? '0'}} {{'GLOBAL.POINTS' | translate}}</p>

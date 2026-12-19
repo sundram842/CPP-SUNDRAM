@@ -1,0 +1,14 @@
+// SUCCEEDED = 'succeeded',
+// FAILED = 'failed',
+// INITIATED = 'initiated',
+.succeeded {
+  color: var(--greenText) !important;
+}
+
+.initiated {
+  color: var(--primary-color) !important;
+}
+
+.failed {
+  color: var(--redText) !important;
+}

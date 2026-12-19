@@ -1,0 +1,36 @@
+<!-- <p>reward-transaction works!</p> -->
+<div *ngIf="rewardTransactionLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+  </div>
+<h3>{{'GLOBAL.REWARD_HISTORY' | translate}}</h3>
+<div class="walletSection">
+    <ng-container *ngIf="rewardTransactions">
+        <ng-container *ngIf="rewardTransactions.length>0">
+            <div class="rewardContainer" *ngFor="let transaction of rewardTransactions">
+                <div class="rewardDescWrap">
+                    <span *ngIf="transaction.transactionType==='credit'" class="arrowBackground greenArrow">
+                        <mat-icon fontSet="material-icons-outlined">arrow_downward</mat-icon>
+                    </span>
+                    <span *ngIf="transaction.transactionType==='debit'" class="arrowBackground redArrow">
+                        <mat-icon fontSet="material-icons-outlined">arrow_downward</mat-icon>
+                    </span>          
+                    <div class="descWrap">
+                        <p>{{transaction.notes}}</p>
+                        <p>on {{ transaction.createdAt | date: 'MMM d, y HH:mm' }}</p>
+                    </div>
+                </div>
+                <div class="pointsWrap">
+                    <p><ng-container *ngIf="transaction.transactionType==='credit'">+</ng-container> <ng-container *ngIf="transaction.transactionType==='debit'">-</ng-container>{{transaction.credits}} {{'GLOBAL.PTS'|translate}}</p>
+                    <p>{{('GLOBAL.'+transaction.activity ) | translate}}</p>
+                </div>
+            </div>
+
+        </ng-container>
+    </ng-container>
+    <ng-container *ngIf="!rewardTransactions">
+        <p>{{'GLOBAL.NO_REWARD_HISTORY' | translate}}</p> 
+    </ng-container>
+  
+   
+</div>
+

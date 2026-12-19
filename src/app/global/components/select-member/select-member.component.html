@@ -1,0 +1,14 @@
+<div *ngIf="membersLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>
+<ng-container *ngIf="context === member.INVITE_MEMBER" >
+<mat-form-field class="formField" appearance="outline">
+    <mat-label>{{'INVITE.REFERRAL_SELECT_LABEL' | translate}}</mat-label>
+    <mat-select #select (selectionChange)="memberChange($event.value)">
+        <mat-option *ngFor="let member of membersList" [value]="member"  >{{member?.displayName}}
+             <span *ngIf="member.isPrimary">{{'INVITE.ME' | translate}}</span>
+             <span class="iconTextNotEnroll" *ngIf = "!member.isStudent && member.id !== select.value?.id"> <mat-icon fontSet="material-icons-outlined">info</mat-icon> <span>{{'INVITE.NOT_ENROLLED' | translate}}</span></span>
+        </mat-option>
+    </mat-select>
+</mat-form-field>
+</ng-container>

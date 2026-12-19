@@ -1,0 +1,21 @@
+<div *ngIf="notificationsLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div>
+<ng-container *ngIf="!notificationsLoading">
+
+    <div class="notificationBox" *ngFor="let notification of notifications; let last = last">
+        <div [ngClass]="[notification.read ? 'notificationContainer' : 'notificationListDetails', last ? 'noBorder' : '']">
+            <a (click)="onNotificationClick(notification)">
+                <app-notification [notification]="notification"></app-notification>
+            </a>
+        </div>
+    </div>
+</ng-container>
+<!-- <h1 *ngIf="notifications.length !== 0">hgfv</h1> -->
+
+<!-- <div *ngIf="notificationsLoading" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+</div> -->
+<div *ngIf="showError">
+    <p>{{'HEADER.NO_NOTIFICATION_FOUND' | translate}}</p>
+</div>

@@ -1,0 +1,102 @@
+<div *ngIf="memberDetails" class="detailsWrap">
+    <p class='sectionHeader' *ngIf="detailContext===memberProfileContext.MEMBER_DETAILS"> {{"MEMBERS.BASIC_DETAILS"|
+        translate}}</p>
+    <div class="contentSection">
+        <!-- <div class="profileImageWrap">
+            <figure>
+                <img src={{profileImage}} alt="Profile Image" aria-label="Profile-image" />
+            </figure>
+            <a> Replace</a>
+        </div> -->
+        <div class="basicDetailsSec">
+
+            <!--?User Name Section-->
+            <div class='appointmentDetails'>
+                <div class='labels'>
+                    <p>{{"MEMBERS.NAME"| translate}}</p>
+                </div>
+                <div class="contentPart">
+                    <p class="emailWraper">
+                        <span>
+                            {{memberBasicDetails.firstName || "-"}} {{memberBasicDetails.lastName || "-"}}
+                        </span>
+                    </p>
+
+                </div>
+            </div>
+            <!--?Email Section-->
+            <div class='appointmentDetails'>
+                <div class='labels'>
+                    <p>{{"MEMBERS.EMAIL"| translate}}</p>
+                </div>
+                <div class="contentPart">
+                    <p class="emailWraper">
+                        <span>
+                            <!-- {{email ?? '-'}} </span><span><button type="button" mat-icon-button
+                                (click)="displayEmail()" *ngIf="email">
+                                <mat-icon>{{ emailHide ? "visibility_off" : "visibility"
+                                    }}</mat-icon></button> -->
+                                    {{email ?? '-'}}
+                        </span>
+                    </p>
+
+                </div>
+            </div>
+            <!--?Mobile Number Section-->
+            <div class='appointmentDetails'>
+                <div class='labels'>
+                    <p>{{"MEMBERS.MOBILE"| translate}}</p>
+                </div>
+                <div class="contentPart">
+                    <p class="mobileWrap"><span>{{mobile ?? '-'}}</span><span><button type="button" mat-icon-button
+                                (click)="displayMobile()">
+                                <mat-icon *ngIf="mobile">{{ mobileHide ? "visibility_off" : "visibility" }}</mat-icon>
+                            </button></span></p>
+
+                </div>
+            </div>
+
+            <!--?Age Section-->
+            <div class='appointmentDetails'>
+                <div class='labels'>
+                    <p>{{"MEMBERS.AGE"| translate}}</p>
+                </div>
+                <div class="contentPart">
+                    <p>{{memberBasicDetails.age}} <span *ngIf="memberDetails?.age">{{"MEMBERS.YEARS"| translate }}</span></p>
+                </div>
+            </div>
+
+            <!--?Gender Section-->
+            <div class='appointmentDetails'>
+                <div class='labels'>
+                    <p>{{"MEMBERS.GENDER"| translate}}</p>
+                </div>
+                <div class="contentPart">
+                    <p>{{memberBasicDetails.gender | titlecase}}</p>
+                </div>
+            </div>
+            <div class='appointmentDetails'>
+                <div class="headerContainer">
+                  <p class="sectionHeader">{{ 'ONBOARDING.ONBOARDING_INFORMATION' | translate }}</p>
+                  <ng-container *ngIf="fullAddress && detailContext === memberProfileContext.MEMBER_DETAILS">
+                    <button mat-icon-button color="accent" (click)="editOnboardingDetails(memberBasicDetails.id)">
+                      <mat-icon class="editIcon">edit</mat-icon>
+                    </button>
+                  </ng-container>
+                </div>
+              </div>              
+            
+            <div class='appointmentDetails'>
+                <div class='labels'>
+                    <p>{{"MEMBERS.ADDRESS"| translate}}</p>
+                </div>
+                <div class="contentPart">
+                    <p>{{fullAddress ?? '-'}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<ng-container *ngIf="!memberDetails">
+    <p>{{"MEMBERS.NO_DETAIL_FOUND"| translate}}</p>
+</ng-container>

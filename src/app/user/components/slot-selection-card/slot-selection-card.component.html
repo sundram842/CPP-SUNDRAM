@@ -1,0 +1,8 @@
+<section *ngIf="batchSlotsTimeAndDate" (click)="selectedSlot(batchSlotsTimeAndDate.id)" [ngClass]="{selected:isSeleted(batchSlotsTimeAndDate.id)}">
+    <div class="timeSlotCard">
+        <p class="monthDetails">
+            {{batchSlotsTimeAndDate?.startDate| date : 'MMM d'}} </p>
+        <p class="timeSlot">{{batchSlotsTimeAndDate?.startDate | date :'HH:mm'}} - {{batchSlotsTimeAndDate?.endDate | date :'HH:mm'}}</p>
+    </div>
+</section>
+

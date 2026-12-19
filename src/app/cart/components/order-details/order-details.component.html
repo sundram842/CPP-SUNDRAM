@@ -1,0 +1,15 @@
+<h3>{{"PAYMENT.ORDER_DETAILS" | translate}}</h3>
+<div class="orderLabels">
+    <p class="labelsPart">
+        <span>{{"PAYMENT.ORDER_ID" | translate}}</span>  
+        <span>{{"PAYMENT.ORDER_DATE_AND_TIME" | translate}}</span>
+        <span>{{"PAYMENT.ORDER_AMOUNT" | translate}}</span>
+        <!-- <span>{{"GLOBAL.STATUS" | translate}}</span> -->
+    </p>
+    <p class="contentPart">
+        <span>{{order?.orderReference}}</span>
+        <span>{{order?.paidOn | date:'MMMM d, y h:mm'}}</span>
+        <span>{{order.priceBreakUp?.totalPrice | currency}}</span>
+        <!-- <span>{{"PAYMENT." + order.status | translate}}</span> -->
+    </p>
+</div>

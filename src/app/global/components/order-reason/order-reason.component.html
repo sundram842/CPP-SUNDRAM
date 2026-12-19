@@ -1,0 +1,14 @@
+<section class="verifyEmailWrapper" >
+    <div class="EmailVerifiedSec paymentConformationWrap">
+        <h2>{{headerText}}</h2>
+        <p *ngIf="data?.errMsg" class="reason">{{orderReason}}</p>
+        <div class="actions">
+            <button mat-raised-button color="primary" class="proceed-btn" (click)="navigateToOrderSummary()">
+                {{"CHECKOUT.TRACK_PAYMENT_STATUS" | translate}}
+              </button>
+              <button mat-stroked-button color="primary" class="proceed-btn" (click)="navigateToDashboard()">
+                {{"CHECKOUT.GO_TO_HOMEPAGE" | translate}}
+              </button>
+        </div>
+    </div>
+</section>

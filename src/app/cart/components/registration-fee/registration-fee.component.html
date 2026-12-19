@@ -1,0 +1,14 @@
+<ng-container *ngIf="cartItem">
+    <div class="programWraper">
+        <p>{{"CHECKOUT.REGISTRATION_FEES" | translate}}</p>
+    </div>
+    <div class='details' style="justify-content: flex-start; column-gap: 30px;">
+        <p>
+            <span>{{"CHECKOUT.EXPIRES_ON" | translate}}</span>
+            <span>{{cartItem.to | date}}</span>
+        </p>
+        <p>
+            <span>{{"BATCH.FEE" | translate}}</span><span>{{cartItem.finalPrice | currency}}</span>
+        </p>
+    </div>
+</ng-container>

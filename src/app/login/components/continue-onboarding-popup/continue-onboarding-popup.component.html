@@ -1,0 +1,16 @@
+<div *ngIf="onboardingLoader" class="pageLoader">
+    <div class="lds-dual-ring"></div>
+  </div>
+<section class="accountCreation">
+    <div class="sectionIcon"><mat-icon fontSet="material-icons-outlined">check_circle</mat-icon></div>
+    <h2 class="sectionHeader">{{'ONBOARDING.ACCOUNT_CREATED' | translate}}</h2>
+    <p class="sectionDescription">{{'ONBOARDING.ACCOUNT_CREATED_TEXT' | translate}}</p>
+
+    <div class="actionWrap">
+        <button mat-raised-button color="primary" (click)="continueOnboarding()" tabindex="-1">{{'ONBOARDING.CONTINUE'
+            | translate}}</button>
+        <button *ngIf="displaySkipOnboarding" mat-stroked-button color="primary" (click)="skipOnboarding()"
+            tabindex="-1">{{'ONBOARDING.SKIP' |
+            translate}}</button>
+    </div>
+</section>

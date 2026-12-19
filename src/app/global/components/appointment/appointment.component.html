@@ -1,0 +1,22 @@
+<div *ngIf="appointmentData && impIdForDetail"
+  (click)="appointmentDetails(appointmentData.id,impIdForDetail,appointmentData.batchId)">
+  <div class="appoinment">
+    <div class="appoinmentWrapDetails">
+      <div><mat-icon>schedule</mat-icon></div>
+      <div class='nameWrap'>
+        <p class='heading' matTooltip="{{appointmentData.title}}" style="display: block;">{{appointmentData.title}}</p>
+        <div class="resp-statusblock"><p class="m-yellowChip" *ngIf="appointmentData.source===appointmentSource.TRIAL">{{appointmentData.source|titlecase}} {{"APPOINTMENTS.CLASS"|translate}}</p>
+        <p *ngIf="appointmentData.status && appointmentContext === context.MEMBERS_APPOINTMENT_LIST"><span class='s-redChip'>{{appointmentData.status}}</span></p></div>
+        <p *ngIf="appointmentContext !== context.MEMBERS_APPOINTMENT_LIST" class='smallblock' matTooltip="{{appointmentData.for.displayName}}">{{'GLOBAL.FOR' | translate}} {{appointmentData.for.displayName}}</p>
+        <p class='scheduleDetails'>{{ appointmentData.from | date:'EEE, MMM d, yyyy @ h:mm a'}}</p>
+      </div>
+    </div>
+    <div class='chipWrapDetails'>
+      <div class="chipsNone">
+      <span class='s-redChip'
+        *ngIf="appointmentData.status&& appointmentContext === context.MEMBERS_APPOINTMENT_LIST">{{appointmentData.status}}</span>
+        <span class="m-yellowChip" *ngIf="appointmentData.source===appointmentSource.TRIAL">{{appointmentData.source|titlecase}} {{"APPOINTMENTS.CLASS"|translate}}</span></div>
+      <span><mat-icon>chevron_right</mat-icon></span>
+    </div>
+    <span class="responsiveChevron"><mat-icon>chevron_right</mat-icon></span>
+  </div>

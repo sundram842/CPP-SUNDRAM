@@ -1,0 +1,125 @@
+<ng-container *ngIf="size === screenSize.web">
+  <section class='filtersWrap'>
+    <div class="countWrap">
+      <ng-container *ngIf="classesCount">
+        <p>{{ classesCount > 0 ? classesCount : ("BATCH.NO"| translate)}}</p>
+        <span>{{ (classesCount===1 ? "BATCH.CLASS_FOUND":"BATCH.CLASSES_FOUND") | translate }}</span>
+      </ng-container>
+    </div>
+
+    <div class="filters">
+      <form [formGroup]="filterForm">
+
+        <!--From Date & To Date-->
+        <mat-form-field appearance="fill">
+          <mat-label>{{ "BATCH.ALL_DATES" | translate }}</mat-label>
+          <mat-date-range-input [rangePicker]="picker">
+            <input matStartDate formControlName="dateFrom" placeholder="Start date" [readonly]="true" (click)="picker.open()" />
+            <input matEndDate formControlName="dateTo" placeholder="End date" [readonly]="true" (click)="picker.open()" />
+          </mat-date-range-input>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+
+        <!--Location-->
+        <mat-form-field appearance="fill">
+          <mat-label>{{ "BATCH.LOCATION" | translate }}</mat-label>
+          <mat-select formControlName="location" [disabled]="!locationError || locationsLoading">
+            <mat-option *ngFor="let location of locations" [value]="location">
+              {{ location.displayName | titlecase}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!--Age Group-->
+        <mat-form-field appearance="fill">
+          <mat-label>{{ "BATCH.AGE" | translate }}</mat-label>
+          <mat-select formControlName="ageGroup" [disabled]="!ageGroupError || ageGroupsLoading">
+            <mat-option *ngFor="let age of ageGroups" [value]="age.key">
+              {{ ('AGE_GROUP.' + age.value) | translate }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button [disabled]="!filterForm.value || !filterForm.dirty" mat-stroked-button class="apply-btn"
+          (click)="applyFilters()">
+          {{ "BATCH.APPLY" | translate }}
+        </button>
+
+        <button mat-button class="clear-btn" (click)="clearFilters()">
+          {{ "BATCH.CLEAR" | translate }}
+        </button>
+      </form>
+    </div>
+  </section>
+</ng-container>
+<ng-container *ngIf="isSmallScreen">
+
+  <button mat-button (click)="openResponsiveFilters()" class="res-filter-btn">
+    {{"BATCH.FILTERS" | translate}}<mat-icon>chevron_right</mat-icon>
+  </button>
+</ng-container>
+
+<ng-template #responsiveFilters>
+  <h2 mat-dialog-title>
+    <span class="flexHeader">
+      <span> {{"BATCH.FILTERS" | translate}} </span>
+      <button mat-button class="clear-btn" (click)="clearFilters()" tabindex="-1">
+        {{ "BATCH.Clear_Filter" | translate }}
+      </button>
+    </span>
+    <a [mat-dialog-close] class="popupCloseBtn"><em></em><em></em></a>
+  </h2>
+  <mat-dialog-content>
+
+    <div class="filters">
+      <form [formGroup]="filterForm">
+        <p class="sectionHeader">{{ "BATCH.LOCATION" | translate }}</p>
+        <!--Location-->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ "BATCH.LOCATION" | translate }}</mat-label>
+          <mat-select formControlName="location" [disabled]="!locationError || locationsLoading">
+            <mat-option *ngFor="let location of locations" [value]="location">
+              {{ location.displayName | titlecase}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+
+        <p class="sectionHeader">{{'BATCH.AGES' | translate}}</p>
+
+        <!--Age Group-->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ "BATCH.AGE" | translate }}</mat-label>
+          <mat-select formControlName="ageGroup" [disabled]="!ageGroupError || ageGroupsLoading">
+            <mat-option *ngFor="let age of ageGroups" [value]="age.key">
+              {{ ('AGE_GROUP.' + age.value) | translate }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <p class="sectionHeader">{{'BATCH.DATES' | translate}}</p>
+        <!--From Date & To Date-->
+        <mat-form-field appearance="outline">
+          <mat-label>{{ "BATCH.ALL_DATES" | translate }}</mat-label>
+          <mat-date-range-input [rangePicker]="picker">
+            <input matStartDate formControlName="dateFrom" placeholder="Start date" [readonly]="true" (click)="picker.open()" />
+            <input matEndDate formControlName="dateTo" placeholder="End date" [readonly]="true" (click)="picker.open()" />
+          </mat-date-range-input>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker touchUi #picker></mat-date-range-picker>
+        </mat-form-field>
+      </form>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+
+    <button mat-stroked-button class="clear-btn-footer" (click)="clearFilters()" tabindex="-1">
+      {{ "BATCH.Clear_Filter" | translate }}
+    </button>
+    <button [disabled]="!filterForm.value || !filterForm.dirty" mat-raised-button class="apply-btn pullRight"
+      (click)="applyFilters()" color="primary" [mat-dialog-close]>
+      {{ "BATCH.Apply_Filters" | translate }}
+    </button>
+  </mat-dialog-actions>
+</ng-template>
