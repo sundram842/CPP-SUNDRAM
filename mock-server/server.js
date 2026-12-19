@@ -350,7 +350,9 @@ function buildCart(customer, batchId, planId, rewardPoints) {
     customer: basicUser(customer),
     from: batch.from,
     to: batch.to,
-    usableCreditPoints,
+    // The app sends this number back with the order, so once points are applied
+    // it must be the applied amount and not the whole balance.
+    usableCreditPoints: usedRewardPoints || usableCreditPoints,
     priceBreakUp: {
       subTotal,
       discountAmount,
@@ -894,14 +896,25 @@ route(
   (req) => {
     const { body } = req;
     const customer = familyMember(req, body.customer);
-    const payment = find('payments', { secret: body.paymentTrackId });
-    if (!payment) throw new ApiError('error_payment_not_found');
-    // Reloading the payment page posts the order again: return the first one.
-    const existing = find('orders', { paymentTrackId: payment.secret });
-    if (existing) return { success: true, orderId: existing.id };
-
     const main = (body.items ?? []).find((item) => item.batchId);
     if (!main) throw new ApiError('error_batch_id_invalid');
+    // The app sends paymentTrackId only when enrollment answers were filled in.
+    // Without it, use this user's latest payment for the batch.
+    const payment = body.paymentTrackId
+      ? find('payments', { secret: body.paymentTrackId })
+      : all('payments')
+          .filter(
+            (p) => p.userId === req.user.id && p.recordRef === main.batchId,
+          )
+          .pop();
+    if (!payment) throw new ApiError('error_payment_not_found');
+    // Reloading the payment page posts the order again: return the first one.
+    const existing = find('orders', {
+      paymentTrackId: payment.secret,
+      customerId: customer.id,
+    });
+    if (existing) return { success: true, orderId: existing.id };
+
     const cart = buildCart(
       customer,
       main.batchId,
